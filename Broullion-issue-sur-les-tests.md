@@ -1,15 +1,6 @@
 # Plan
 Plusieurs branches, une pour chaque type de test.
 
-## quoi tester?
-Trouver un truc en rapport avec **merge les DBs** ou **merge des classes dupliquées** entre modules. Mais c'est des trucs qui impactent tout donc ça oblige à avoir déjà une couverture assez complète. Ou alors un truc en rapport avec **extraire de la vue dans un fichier à part.**
-Parce concrètement c'est pour ces trucs là que j'ai besoin de tests.
-
-Il aussi faudrait trouver une user story intestable sans test GUI.
-
-## Choosen
-Créer une ressource, la voir dans la liste et la supprimer pour avoir un test complet (et indépendant des données existantes)
-
 ## Tools/techniques considered
 ### BDD syntax (Gherkin)
 Doable with Codeception and Behat.
