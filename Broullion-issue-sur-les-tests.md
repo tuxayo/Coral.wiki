@@ -1,20 +1,3 @@
-# Critères d'acceptation
-- [ ] avoir creusé un peu pour essayer d'utiliser une DB de test séparée - 10:35 déjà passées
-    - [ ] et la wiper à chaque lancement de la suite de tests
-- [X] finir de refactor le test codeception
-- [X] faire en sorte que tout les tests fassent exactement la même chose si possible. (checkent les mêmes elements du DOM) - 2h prévue
-- [X] avoir fait un test avec chaque stack intéressante
-- [X] avoir fait schéma de chaque stack
-- [ ] rédiger des tips pour gérer l'Ajax 1h prévue
-- [X] avoir rendu le setup aussi simple que possible pour chaque stack - 1h prévue
-    - [X] inclure le binaire de composer
-    - [X] installer phpunit par composer
-- [ ] choper la base URL de Coral à partir d'une variable d’environnement - 1h prévue
-- [X] instructions de setup et de test pour chaque stack - 1h prévue
-- [ ] rédiger la méga issue
-    - [ ] en se basant sur le pad https://public.etherpad-mozilla.org/p/coral-automated-tests
-    - [ ] en intégrant ce qu'il y a ici
-(petites tâches: 6h planned - 2h35 for now)
 # Plan
 Plusieurs branches, une pour chaque type de test.
 
