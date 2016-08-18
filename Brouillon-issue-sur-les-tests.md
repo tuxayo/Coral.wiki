@@ -60,7 +60,8 @@ Having dozens of test will take several minutes to run
 ## Just once for all branches
 ### Download composer if you don't already have it
 `wget -O bin/composer https://getcomposer.org/download/1.2.0/composer.phar && chmod +x bin/composer`
-
+### Enable the bz2 extension (used to extract PhantomJS)
+`extension=bz2.so` on Linux
 
 ## Codeception + PhantomJS
 ### Install
