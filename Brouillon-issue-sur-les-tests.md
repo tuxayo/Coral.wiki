@@ -1,51 +1,6 @@
 # Plan
 Plusieurs branches, une pour chaque type de test.
 
-## Tools/techniques considered
-### BDD syntax (Gherkin)
-Doable with Codeception and Behat.
-If we don't have non coders writing tests, then it might not be that useful.
-Except if the other devs especially like the principle but it's more likely that this will be just another layer of abstraction to learn without obvious benefits.
-
-## Thing to try/consider
-### will breaking the modals (by breaking thickbox) make a test fail?
-
-### Kahlan (test framework)
-Rspec syntax: more readable and sharing context are useful.
-More important it can do monkey patching and allows us to test things without setting up dependency injection.
-http://kahlan.readthedocs.io/en/latest/monkey-patching/
-https://github.com/warrenseymour/kahlan-lightning-talk/blob/master/spec/demoSpec.php#L44
-Note: it seem to work only with OO code, see if this is a problem in Coral code. But after all it can even mock the time() function.
-
-### AspectMock
-Monkey patching lib, allows to do it in other frameworks what Kahlan does
-https://github.com/Codeception/AspectMock
-Note: it seem to work only with OO code, see if this is a problem in Coral code. But after all it can even mock the time() function.
-
-### PHPUnit-Mink integration
-https://github.com/Shashi-ibuildings/PHPUnit-Mink
-
-### Run built in server for each test
-https://github.com/tiger-seo/PhpBuiltinServer
-
-### Find a way to easily create data without doing dozens of click to setup each test
-Like FactoryGirl and fixtures in Ruby+Rails.
-Some lib exist but they are bound to an ORM.
-
-# Ideas
-## Utiliser une DB séparée pour les tests
-- modifier le fichier de conf pour rajouter un prefix '_test' au nom de la DB
-  ou modifier la classes Configuration
-- créer les DB avec les même requêtes que à install
-- truncate les table si elles y sont déjà
-  comme ça on a pas de restes du précédent test échoué
-- charger un dump SQL de la base clean (après install)
-
-## être loggé sans devoir se logger
-- voir le temps que ça prend vraiment de se logger si ça vaut le coup
-- avoir cookie valide dans la base (apparemment côté serveur, ils n'expirent pas)
-- set ce cookie
-
 # Results
 
 ## PHPUnit + browser emulator (wrapper for HTTP request + HTML parser, not a real browser)
