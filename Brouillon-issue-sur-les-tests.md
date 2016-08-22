@@ -51,6 +51,7 @@ Codeception handled that seamlessly.
 
 ## Codeception + real browser (PhantomJS)
 ### Pros
+#### Wait automatically for many case where one would the page+Ajax to finish loading
 #### One can easily define helpers for all tests.
 Helpers are just function to help doing some task.
 For tests it would be for example combining things that often come together.
