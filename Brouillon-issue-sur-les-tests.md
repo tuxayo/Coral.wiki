@@ -53,8 +53,12 @@ Codeception handled that seamlessly.
 Helpers are just function to help doing some task.
 For tests it would be for example combining things that often come together.
 For example, waiting for the Ajax to finish before filling a form.
-TODO see also Actors and Page Objects
 ##### when a tests fails, automatically takes a screenshot and keeps the HTML source code in the page
+##### Handles without issue our strange menu links
+Browsers dev tools show that the link itself doesn't have an area.
+That's why it's not directly clickable with Mink and one must use click on the inner div.
+Hopefully "only" the links of the menus are like this.
+
 
 ### Cons
 #### Slow runtime
