@@ -99,7 +99,8 @@ Having dozens of test will take several minutes to run
 `BASE_URL=http://localhost/coral/ CORAL_LOGIN=my_login CORAL_PASS="my passphrase" bin/phpunit tests --colors=auto`
 
 # Misc stuff
-some_awesome_person_on_IRC: I tried lower level tests:
+## Why not just HTTP requests tests ?
+I tried lower level tests:
 - but the server responds HTML even in AJAX requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
 - lower level tests don't cover the JS which contains a decent part of the logic (and most user input validation, yes, client side T_T)
 - they don't cover that the HTML is not totally broken. A lot of refactoring is needed to separate the logic and the view (hundred lines multiple php files that output part by part the page) so regressions on that side will be expected.
