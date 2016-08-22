@@ -50,13 +50,13 @@ For changing the language it took some time to make work required some ugly (and
 Codeception handled that seamlessly.
 
 ## Codeception + real browser (PhantomJS)
-#### Pros
-##### One can easily define helpers for all tests.
+### Pros
+#### One can easily define helpers for all tests.
 Helpers are just function to help doing some task.
 For tests it would be for example combining things that often come together.
 For example, waiting for the Ajax to finish before filling a form.
-##### when a tests fails, automatically takes a screenshot and keeps the HTML source code in the page
-##### Handles without issue our strange menu links
+#### when a tests fails, automatically takes a screenshot and keeps the HTML source code in the page
+#### Handles without issue our strange menu links
 Browsers dev tools show that the link itself doesn't have an area.
 That's why it's not directly clickable with Mink and one must use click on the inner div.
 Hopefully "only" the links of the menus are like this.
