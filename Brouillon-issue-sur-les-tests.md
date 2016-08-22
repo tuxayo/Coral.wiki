@@ -30,10 +30,14 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
 
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
 ### Pros
-- Same behavior as with a real user, same HTML, Ajax works
-- Can basically test anything, even bugs like https://github.com/Coral-erm/Coral/issues/73
-  Because if the HTML is broken enough so that the error message is not visible, the test will fail.
-  While a browser emulator will find the text of the error message and consider that it's here.
+#### Same behavior as the real app
+Like for a real real user, same HTML, Ajax works
+#### Can basically test anything
+Even bugs like https://github.com/Coral-erm/Coral/issues/73
+Because if the HTML is broken enough so that the error message is not visible, the test will fail.
+While a browser emulator will find the text of the error message and consider that it's here.
+#### Allows for a decent code coverage
+Compared to a browse emulator which will missing many server side code if one doesn't does many Ajax calls manually.
 ### Cons
 - Ajax can be a bit hard to handle (wait for content or form to have loaded) but the custom helper functions to deal with that are already written.
   So it's just paying attention to what is Ajax and needs them.
