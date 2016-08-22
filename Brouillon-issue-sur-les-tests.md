@@ -41,8 +41,10 @@ Compared to a browse emulator which will missing many server side code if one do
 ### Cons
 - Ajax can be a bit hard to handle (wait for content or form to have loaded) but the custom helper functions to deal with that are already written.
   So it's just paying attention to what is Ajax and needs them.
+
 #### Slow runtime
 Having dozens of test will take several minutes to run
+
 #### Doesn't automatically wait for page having reloaded
 For changing the language it took some time to make work required some ugly (and potentially unreliable) sleep.
 Codeception handled that seamlessly.
