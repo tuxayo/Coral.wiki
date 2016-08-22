@@ -6,11 +6,13 @@ Plusieurs branches, une pour chaque type de test.
 ## PHPUnit + browser emulator (wrapper for HTTP request + HTML parser, not a real browser)
 ### Pros
 - fast runtime
-- easy setup (few dependencies)
+- high level functions to browse, click, fill the forms and make assertion about the page
+  Simpler and faster to write than manual requests + HTML parsing (that was horrible)
+
 ### Cons
 - Most features are a bit hard to test because of heavy use of Ajax
 e.g. seeing the lists/indexes. Because we have to see the source code or use the browser network tool to know which url and which parms allow to see stuff.
-- Many features are **extremely hard** to test
+- Still horrible: Many features are **extremely hard** to test
   - forms: almost all are triggered by Ajax to perform some validation
     - e.g. with resources it's not possible to use the browser network tool to easily capture the params due to the manual redirection made by the JS.
        So the other way is to inspect the JS and HTML to find what will be the request. Something went wrong and I managed to create a resource without any data and it's page is empty and the not even the delete button show up...
@@ -19,19 +21,12 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
     - The test don't really show what a user it doing as there are steps to compensate the lack of JS everywhere. (raw requests, requests to Ajax content)
 - Impossible to test many things
     - It can't be useful to cover the views enough to refactor/separate them from the logic.
-
-## PHPUnit + browser emulator (wrapper for HTTP request + HTML parser, not a real browser)
-### Pros
-- fast runtime
-- high level functions to browse, click, fill the forms and make assertion about the page
-  Simpler and faster to write than manual requests + HTML parsing.
-- same code to use a real browser
-### Cons
 - no AJAX, so we have to use the AJAX requests URLs directly
   Cost in time to pay attention of was is AJAX and what is not.
   Can't just navigate as if one was on a real browser, so it takes more steps to see the data we want.
 - HTML not the same because a real browser fix it.
   Thus it may(e.g. happens with tables) will add tags (e.g. tbody) and CSS selectors that work on a real browser might not in the emulator.
+
 
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
 ### Pros
