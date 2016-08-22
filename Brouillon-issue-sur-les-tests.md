@@ -62,7 +62,6 @@ Browsers dev tools show that the link itself doesn't have an area.
 That's why it's not directly clickable with Mink and one must use click on the inner div.
 Hopefully "only" the links of the menus are like this.
 
-
 ### Cons
 #### Slow runtime
 Having dozens of test will take several minutes to run
