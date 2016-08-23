@@ -40,7 +40,8 @@ While a browser emulator will find the text of the error message and consider th
 Compared to a browse emulator which will missing many server side code if one doesn't does many Ajax calls manually.
 ### Cons
 - Ajax can be a bit hard to handle (wait for content or form to have loaded) but the custom helper functions to deal with that are already written.
-  So it's just paying attention to what is Ajax and needs them.
+  ~~So it's just paying attention to what is made with Ajax and needs some precautions~~
+  There are still some edge cases that will cause random failures.
 
 #### Slow runtime
 Having dozens of test will take several minutes to run
