@@ -2,11 +2,12 @@
 - detect regressions on the most critical use cases and features to ensure that they never break.
 - detect regressions earlier to allow the developer that already has the context to fix them immediately. Instead of someone else much later who will spend more time to understand what went wrong.
 - spend less time testing manually the most common use cases.
-    - important when some of the features require dozen of clicks and more than 20 sec to be tested (setting up the DB in a particular state) which is tedious, error prone and can't be done after each change.
-    - even more important considering the amount of refactoring work that must be done and that the lowest layers can impact all the features.
-    - as the test suite will become more comprehensive the QA work before each release will stay constant or will decrease (depending on the test coverage). While without automated tests, it will increase thus making harder to release as time goes on.
-    - less risk of breaking something else when doing a hotfix.
-
+  - important when some of the features require dozen of clicks and more than 20 sec to be tested (setting up the DB in a particular state) which is tedious, error prone and can't be done after each change.
+  - even more important considering the amount of refactoring work that must be done and that the lowest layers can impact all the features.
+  - as the test suite will become more comprehensive the QA work before each release will stay constant or will decrease (depending on the test coverage). While without automated tests, it will increase thus making harder to release as time goes on.
+  - less risk of breaking something else when doing a hotfix.
+- document the most common and some complex use cases for the developers. Useful when not knowing well the domain (eRMs) and Coral. It allows to integrate new devs easier reassure them about not breaking everything without noticing it.
+- easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (mysql API dropped in PHP 7, default date values changes in MariaDB/MySQL)
 
 
 # Proof of concepts
