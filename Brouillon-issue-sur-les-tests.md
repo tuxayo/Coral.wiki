@@ -73,35 +73,7 @@ It's usually a bit hard avoid having flaky tests but it seems that Codeception m
 Having dozens of test will take several minutes to run
 
 # Instructions
-## Just once for all branches
-### Download composer if you don't already have it
-`wget -O bin/composer https://getcomposer.org/download/1.2.0/composer.phar && chmod +x bin/composer`
-### Enable the bz2 extension (used to extract PhantomJS)
-`extension=bz2.so` on Linux
-
-## Codeception + PhantomJS
-### Install
-`bin/composer install`
-### Usage
-#### 1. Launch PhantomJS in a terminal
-`bin/phantomjs --webdriver=4444`
-#### 2. Run the test suite (provide the url and credentials for your local Coral instance)
-`BASE_URL=http://localhost/coral/ CORAL_LOGIN=my_login CORAL_PASS="my passphrase" bin/codecept run -vv`
-
-## PHPUnit + browser emulator
-### Install
-`bin/composer install`
-### Usage (provide the url and credentials for your local Coral instance)
-`BASE_URL=http://localhost/coral/ CORAL_LOGIN=my_login CORAL_PASS="my passphrase" bin/phpunit tests --colors=auto`
-
-## PHPUnit + real browser
-### Install
-`bin/composer install`
-### Usage
-#### 1. Launch PhantomJS in a terminal
-`bin/phantomjs vendor/jcalderonzumba/gastonjs/src/Client/main.js 8510 1280 900`
-#### 2. Run the test suite (provide the url and credentials for your local Coral instance)
-`BASE_URL=http://localhost/coral/ CORAL_LOGIN=my_login CORAL_PASS="my passphrase" bin/phpunit tests --colors=auto`
+See `TEST.md` in each respective branch.
 
 # Misc stuff
 ## Why not just HTTP requests tests ?
