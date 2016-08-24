@@ -7,7 +7,7 @@
   - as the test suite will become more comprehensive the QA work before each release will stay constant or will decrease (depending on the test coverage). While without automated tests, it will increase thus making harder to release as time goes on.
   - less risk of breaking something else when doing a hotfix.
 - document the most common and some complex use cases for the developers. Useful when not knowing well the domain (eRMs) and Coral. It allows to integrate new devs easier reassure them about not breaking everything without noticing it.
-- easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (mysql API dropped in PHP 7, default date values changes in MariaDB/MySQL)
+- easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (mysql API dropped in PHP 7, [default date values changes](https://github.com/Coral-erm/Coral/issues/50) in MariaDB/MySQL)
 
 
 # Proof of concepts
