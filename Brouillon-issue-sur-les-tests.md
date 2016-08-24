@@ -75,10 +75,17 @@ Having dozens of test will take several minutes to run
 # Instructions
 See `TEST.md` in each respective branch.
 
-# Misc stuff
-## Why not just HTTP requests tests ?
+# Misc stuff (more info useful for the curious, stop reading here if you don't have much time)
+## Tools/techniques considered
+
+### Why not just HTTP requests tests ?
 I tried lower level tests:
 - but the server responds HTML even in AJAX requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
 - lower level tests don't cover the JS which contains a decent part of the logic (and most user input validation, yes, client side T_T)
 - they don't cover that the HTML is not totally broken. A lot of refactoring is needed to separate the logic and the view (hundred lines multiple php files that output part by part the page) so regressions on that side will be expected.
 - the aim is to automate the manual checking (installer, critical workflows) that is systematically done and consuming our low QA resources (delaying releases and pull request merges)
+
+### BDD syntax (Gherkin)
+Doable with Codeception and Behat.
+If we don't have non coders writing tests, then it might not be that useful.
+Except if the other devs especially like the principle but it's more likely that this will be just another layer of abstraction to learn without obvious benefits.
