@@ -25,6 +25,7 @@ So the safest incremental approach would be to start doing GUI tests in order to
 # Concretely how do we start testing Coral?
 There are two approaches that will enable us to move toward a comprehensive test coverage for Coral
 ## 1. Add a test when working on a new feature, doing refactoring or a bugfix.
+For example when extracting the views to a separate file, we would make a test about the content of the page before doing the refactoring. Thus allowing to use a part of the time that will be spent anyway in manually testing that nothing broke into rather building a test to guarantee that it will still work in the future.
 ## 2. Add tests for our most important processes
 Instead of doing them manually.
 
@@ -32,14 +33,15 @@ Instead of doing them manually.
 Before making a test we need to choose our tools.
 
 ### Criteria
-- easy to setup
+- easy to setup and run
+  The tools shouldn't require installing many external tools
 - easy to use
-  The tools should allow use to quicky write reliable tests even without requiring much testing experience
+  The tools should allow use to quickly write reliable tests even without requiring much testing experience
 ### Strategy
 Due to my lack of experience in PHP testing tools, the approach was to make various proof of concepts with various testing tools and approaches.
 
 
-# Proof of concepts
+# Proofs of concept
 The test in itself was simply to create a resource and delete it. As a consequence, login in is also required.
 
 To try running the test, checkout on my different branches.
