@@ -55,7 +55,7 @@ To try running the test, checkout on my different branches.
 ## PHPUnit + browser emulator (wrapper for HTTP request + HTML parser, not a real browser)
 `git checkout experimental-php-unit-browser-emulator`
 
-See `TEST.md` for setup and usage instructions
+See `TEST.md` for setup and usage instructions + details about the components involved.
 ### Pros
 - fast runtime
 - high level functions to browse, click, fill the forms and make assertion about the page
@@ -83,7 +83,7 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
 `git checkout experimental-php-unit-real-browser`
 
-See `TEST.md` for setup and usage instructions
+See `TEST.md` for setup and usage instructions + details about the components involved.
 ### Pros
 #### Same behavior as the real app
 Like for a real real user, same HTML, Ajax works
@@ -108,6 +108,7 @@ Codeception handled that seamlessly.
 ## Codeception + real browser (PhantomJS)
 `git checkout experimental-codeception`
 
+See `TEST.md` for setup and usage instructions + details about the components involved.
 ### Pros
 #### Wait automatically for many case where one would the page+Ajax to finish loading
 #### One can easily define helpers for all tests.
@@ -128,9 +129,6 @@ It's usually a bit hard avoid having flaky tests but it seems that Codeception m
 ### Cons
 #### Slow runtime
 Having dozens of test will take several minutes to run
-
-# Instructions
-See `TEST.md` in each respective branch.
 
 # Other tools/techniques considered
 ## Why not just HTTP requests tests ?
