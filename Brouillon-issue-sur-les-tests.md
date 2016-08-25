@@ -10,6 +10,10 @@
 - easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (mysql API dropped in PHP 7, [default date values changes](https://github.com/Coral-erm/Coral/issues/50) in MariaDB/MySQL)
 - as Coral will grow in features, complexity and users, the benefits of having a more and more comprehensive test suite will increase. It's already risky to touch the lower layers without breaking something far away from there that will only (hopefully) be detected in the QA phase before the next release (mysql→mysqli migration). Thus having to test everything manually is a barrier to refactoring. Refactoring is essential on the long run to improve the code quality and prevent the codebase to become "untouchable".
 
+# How to test?
+Here are diagrams that represent the situation and the possible strategy. A→B means that A depends on B.
+![diagram-plan-for-tests_300_dpi](https://cloud.githubusercontent.com/assets/2678215/17961518/89049f92-6aac-11e6-8b20-9f8ab9ae789a.png)
+
 # Proof of concepts
 To see what tests would look like.
 
