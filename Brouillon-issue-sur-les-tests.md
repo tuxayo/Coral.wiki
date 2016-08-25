@@ -16,6 +16,7 @@ Here are diagrams that represent the situation and the possible testing strategy
 
 I insist that **A→B means that A depends on B**.
 ![diagram-plan-for-tests_300_dpi](https://cloud.githubusercontent.com/assets/2678215/17961518/89049f92-6aac-11e6-8b20-9f8ab9ae789a.png)
+[source (ODG format)](https://github.com/Coral-erm/Coral/files/437356/plan-for-tests-diagram.zip)
 
 To sum up this potentially confusing diagram: We can't start doing tests bellow the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. Because the code is currently not testable.
 
