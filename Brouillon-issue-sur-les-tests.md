@@ -27,10 +27,20 @@ Before automating our most important manual tests we need to choose our tools.
 
 Due to my lack of experience in PHP testing tools, the approach was to make various proof of concepts with various testing tools and approaches.
 
+
+
 # Proof of concepts
-To see what tests would look like.
+The test in itself was simply to create a resource and delete it. As a consequence, login in is also required.
+
+To try running the test, checkout on my different branches.
+
+`git remote add tuxayo https://github.com/tuxayo/Coral.git`
+`git fetch tuxayo`
+`git checkout BRANCH_NAME`
 
 ## PHPUnit + browser emulator (wrapper for HTTP request + HTML parser, not a real browser)
+`git checkout experimental-php-unit-browser-emulator`
+See `TEST.md` for setup and usage instructions
 ### Pros
 - fast runtime
 - high level functions to browse, click, fill the forms and make assertion about the page
@@ -56,6 +66,8 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
 
 
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
+`git checkout experimental-php-unit-real-browser`
+See `TEST.md` for setup and usage instructions
 ### Pros
 #### Same behavior as the real app
 Like for a real real user, same HTML, Ajax works
