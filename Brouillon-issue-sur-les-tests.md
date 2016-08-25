@@ -20,6 +20,13 @@ To sum up this potentially confusing diagram: We can't start doing tests bellow 
 
 So the safest incremental approach would be to start doing GUI tests in order to get coverage. Because even if GUI tests are longer to code than low level tests, they are way better than no tests at all because right now our only coverage a manual GUI tests done by few people mostly at the end of a release cycle. So basically the first step is to automate them and allowing anyone to check that the most important features still work will already be a huge improvement in terms of QA and refactoring possibilities.
 
+It will also enable covering new features and bugfixes with tests.
+
+# Concretely how do we start testing Coral?
+Before automating our most important manual tests we need to choose our tools.
+
+Due to my lack of experience in PHP testing tools, the approach was to make various proof of concepts with various testing tools and approaches.
+
 # Proof of concepts
 To see what tests would look like.
 
