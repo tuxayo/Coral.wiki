@@ -93,7 +93,7 @@ For changing the language it took some time to make work required some ugly (and
 Codeception handled that seamlessly.
 
 ## Codeception + real browser (PhantomJS)
-
+`git checkout experimental-codeception`
 
 ### Pros
 #### Wait automatically for many case where one would the page+Ajax to finish loading
