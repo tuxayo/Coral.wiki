@@ -57,6 +57,7 @@ To try running the test, checkout on my different branches.
 
 See `TEST.md` for setup and usage instructions + details about the components involved.
 ### Pros
+- supports low level tests (unit, integration, etc)
 - fast runtime
 - high level functions to browse, click, fill the forms and make assertion about the page
   Simpler and faster to write than manual requests + HTML parsing (that was horrible)
@@ -81,10 +82,13 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
 
 
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
+PHPUnit + Mink + PhantomJS
+
 `git checkout experimental-php-unit-real-browser`
 
 See `TEST.md` for setup and usage instructions + details about the components involved.
 ### Pros
+#### Supports low level tests (unit, integration, etc)
 #### Same behavior as the real app
 Like for a real real user, same HTML, Ajax works
 #### Can basically test anything
@@ -110,6 +114,7 @@ Codeception handled that seamlessly.
 
 See `TEST.md` for setup and usage instructions + details about the components involved.
 ### Pros
+#### Supports low level tests (unit, integration, etc)
 #### Wait automatically for many case where one would the page+Ajax to finish loading
 #### One can easily define helpers for all tests.
 Helpers are just function to help doing some task.
@@ -123,12 +128,17 @@ That's why it's not directly clickable with Mink and one must use click on the i
 Hopefully "only" the links of the menus are like this.
 
 #### Less prone to randomly failing tests (flaky tests)
-The final version of the test has been ran more than 3100 times without issues.
+The final version of the test has been ran over 9000 times without issues. (except for something strange, see cons)
 It's usually a bit hard avoid having flaky tests but it seems that Codeception manages to handle for us most of the case where one would have to do a specific check like `waitForText` or `waitForElement`.
 
 ### Cons
 #### Slow runtime
-Having dozens of test will take several minutes to run
+Having dozens of test will take several minutes to run.
+#### PhantomJS can freeze a some times
+During all the days of working on that stack, few times PhantomJS ended up waiting indefinitely for the page to load.
+The workaround is too relaunch PhantomJS and the test run (which would have failed)
+The reason for this still remains a mystery, from what I recall it didn't happened with PHPUnit + Mink + PhantomJS.
+On over 12000 test run on that stack, this issue happened a handful of times and there were two series of 3100 and 6000 consecutive runs that worked without any issue (running them is a loop is a good way to check there robustness)
 
 # Other tools/techniques considered
 ## Why not just HTTP requests tests ?
