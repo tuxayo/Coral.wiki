@@ -10,23 +10,33 @@
 - easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (mysql API dropped in PHP 7, [default date values changes](https://github.com/Coral-erm/Coral/issues/50) in MariaDB/MySQL)
 - as Coral will grow in features, complexity and users, the benefits of having a more and more comprehensive test suite will increase. It's already risky to touch the lower layers without breaking something far away from there that will only (hopefully) be detected in the QA phase before the next release (mysql→mysqli migration). Thus having to test everything manually is a barrier to refactoring. Refactoring is essential on the long run to improve the code quality and prevent the codebase to become "untouchable".
 
+
 # How to test?
 Here are diagrams that represent the situation and the possible testing strategy.
 
-Note that A→B means that A depends on B.
+I insist that **A→B means that A depends on B**.
 ![diagram-plan-for-tests_300_dpi](https://cloud.githubusercontent.com/assets/2678215/17961518/89049f92-6aac-11e6-8b20-9f8ab9ae789a.png)
 
 To sum up this potentially confusing diagram: We can't start doing tests bellow the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. Because the code is currently not testable.
 
 So the safest incremental approach would be to start doing GUI tests in order to get coverage. Because even if GUI tests are longer to code than low level tests, they are way better than no tests at all because right now our only coverage a manual GUI tests done by few people mostly at the end of a release cycle. So basically the first step is to automate them and allowing anyone to check that the most important features still work will already be a huge improvement in terms of QA and refactoring possibilities.
 
-It will also enable covering new features and bugfixes with tests.
 
 # Concretely how do we start testing Coral?
-Before automating our most important manual tests we need to choose our tools.
+There are two approaches that will enable us to move toward a comprehensive test coverage for Coral
+## 1. Add a test when working on a new feature, doing refactoring or a bugfix.
+## 2. Add tests for our most important processes
+Instead of doing them manually.
 
+## Choosing the tools
+Before making a test we need to choose our tools.
+
+### Criteria
+- easy to setup
+- easy to use
+  The tools should allow use to quicky write reliable tests even without requiring much testing experience
+### Strategy
 Due to my lack of experience in PHP testing tools, the approach was to make various proof of concepts with various testing tools and approaches.
-
 
 
 # Proof of concepts
