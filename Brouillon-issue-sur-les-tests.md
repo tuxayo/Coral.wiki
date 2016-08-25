@@ -102,7 +102,7 @@ Having dozens of test will take several minutes to run
 # Instructions
 See `TEST.md` in each respective branch.
 
-# Tools/techniques considered
+# Other tools/techniques considered
 ## Why not just HTTP requests tests ?
 I tried lower level tests:
 - but the server responds HTML even in AJAX requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
