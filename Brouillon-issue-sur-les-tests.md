@@ -16,7 +16,9 @@ Here are diagrams that represent the situation and the possible testing strategy
 Note that A→B means that A depends on B.
 ![diagram-plan-for-tests_300_dpi](https://cloud.githubusercontent.com/assets/2678215/17961518/89049f92-6aac-11e6-8b20-9f8ab9ae789a.png)
 
-To sum up: We can't start doing tests bellow the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. 
+To sum up this potentially confusing diagram: We can't start doing tests bellow the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. Because the code is currently not testable.
+
+So the safest incremental approach would be to start doing GUI tests in order to get coverage. Because even if GUI tests are longer to code than low level tests, they are way better than no tests at all because right now our only coverage a manual GUI tests done by few people mostly at the end of a release cycle. So basically the first step is to automate them and allowing anyone to check that the most important features still work will already be a huge improvement in terms of QA and refactoring possibilities.
 
 # Proof of concepts
 To see what tests would look like.
