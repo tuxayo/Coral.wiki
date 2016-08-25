@@ -2,7 +2,7 @@
 - detect regressions on the most critical use cases and features to ensure that they never break.
 - detect regressions earlier to allow the developer that already has the context to fix them immediately. Instead of someone else much later who will spend more time to understand what went wrong.
 - spend less time testing manually the most common use cases.
-  - important when some of the features require dozen of clicks and more than 20 sec to be tested (setting up the DB in a particular state) which is tedious, error prone and can't be done after each change.
+  - important when some of the features require dozens of clicks and more than 20 sec to be tested (setting up the DB in a particular state) which is tedious, error prone and can't be done after each change.
   - even more important considering the amount of refactoring work that must be done and that the lowest layers can impact all the features.
   - as the test suite will become more comprehensive the QA work before each release will stay constant or will decrease (depending on the test coverage). While without automated tests, it will increase thus making harder to release as time goes on.
   - less risk of breaking something else when doing a hotfix.
@@ -103,7 +103,7 @@ Compared to a browse emulator which will missing many server side code if one do
   There are still some edge cases that will cause random failures.
 
 #### Slow runtime
-Having dozens of test will take several minutes to run
+Having dozens of tests will take several minutes to run
 
 #### Doesn't automatically wait for page having reloaded
 For changing the language it took some time to make work required some ugly (and potentially unreliable) sleep.
@@ -133,7 +133,7 @@ It's usually a bit hard avoid having flaky tests but it seems that Codeception m
 
 ### Cons
 #### Slow runtime
-Having dozens of test will take several minutes to run.
+Having dozens of tests will take several minutes to run.
 #### PhantomJS can freeze a some times
 During all the days of working on that stack, few times PhantomJS ended up waiting indefinitely for the page to load.
 The workaround is too relaunch PhantomJS and the test run (which would have failed)
