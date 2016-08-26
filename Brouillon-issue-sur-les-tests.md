@@ -174,3 +174,4 @@ Except if the other devs especially like the principle but it's more likely that
 The talk [Test-Driven Repair](https://www.youtube.com/watch?v=1i5leCslA4g) by Christopher Neugebaue (40min length) sums up a lot of the though process and the conclusions about how to start testing Coral. In the second half(from minute 23) it also addresses architectural strategies to move towards from a legacy app to more maintainable a easily testable (low level tests) one.
 
 # Conclusion
+Codeception + PhantomJS are the tools that are the simpler to setup and more importantly which are the most accessible to begin making tests without prior testing experience.
