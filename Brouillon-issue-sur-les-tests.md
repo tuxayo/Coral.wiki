@@ -141,7 +141,7 @@ The workaround is too relaunch PhantomJS and the test run (which would have fail
 The reason for this still remains a mystery, from what I recall it didn't happened with PHPUnit + Mink + PhantomJS.
 On over 12000 test run on that stack, this issue happened a handful of times and there were two series of 3100 and 6000 consecutive runs that worked without any issue (running them is a loop is a good way to check there robustness)
 
-# Other tools/techniques considered
+# Other tools/techniques considered (skip if you don't have much time)
 ## Why not just HTTP requests tests ?
 I tried lower level tests:
 - but the server responds HTML even in AJAX requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
@@ -158,6 +158,11 @@ Except if the other devs especially like the principle but it's more likely that
 - Only BDD style tests. It might not be wise to choose only this style.
 - Smaller userbase: less doc, answers to questions and future-proofness
 
-#### PhpSpec
+#### Behat
 - Only BDD style tests. It might not be wise to choose only this style.
 - Smaller userbase: less doc, answers to questions and future-proofness
+
+# References
+The talk [Test-Driven Repair](https://www.youtube.com/watch?v=1i5leCslA4g) by Christopher Neugebaue (40min length) sums up a lot of the though process and the conclusions about how to start testing Coral. In the second half(from minute 23) it also addresses architectural strategies to move towards from a legacy app to more maintainable a easily testable (low level tests) one.
+
+# Conclusion
