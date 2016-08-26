@@ -20,7 +20,15 @@ I insist that **A→B means that A depends on B**.
 
 To sum up this potentially confusing diagram: We can't start doing tests bellow the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. Because the code is currently not testable.
 
-So the safest incremental approach would be to start doing GUI tests in order to get coverage. Because even if GUI tests are longer to code than low level tests, they are way better than no tests at all because right now our only coverage a manual GUI tests done by few people mostly at the end of a release cycle. So basically the first step is to automate them and allowing anyone to check that the most important features still work will already be a huge improvement in terms of QA and refactoring possibilities.
+GUI have there own long term issues, they don't scale well.
+- testing multiple variations of a same scenario will be slow to write
+- a comprehensive GUI test suite will be slow to run so it can't be ran every few minutes when developing
+- maintenance cost when changing the GUI
+
+Note that these issues are *relative* to low level tests. The gap between no tests/manual tests and automated GUI test is much much bigger.
+
+So the safest incremental approach would be to start doing GUI tests in order to get coverage. Because even if GUI tests aren't perfect, they are **way better than no tests at all** because right now our only coverage are manual GUI tests done by few people mostly at the end of a release cycle. So basically the first step is to automate them and allowing anyone to check that the most important features still work will already be a huge improvement in terms of QA and refactoring possibilities.
+
 
 
 # Concretely how do we start testing Coral?
