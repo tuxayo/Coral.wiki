@@ -115,7 +115,8 @@ Codeception handled that seamlessly.
 See `TEST.md` for setup and usage instructions + details about the components involved.
 ### Pros
 #### Supports low level tests (unit, integration, etc)
-#### Wait automatically for many case where one would the page+Ajax to finish loading
+#### Wait automatically for the page+Ajax to finish loading
+In almost all the cases where one would manually wait otherwise.
 #### One can easily define helpers for all tests.
 Helpers are just function to help doing some task.
 For tests it would be for example combining things that often come together.
