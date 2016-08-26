@@ -176,4 +176,4 @@ The talk [Test-Driven Repair](https://www.youtube.com/watch?v=1i5leCslA4g) by Ch
 # Conclusion
 Codeception + PhantomJS are the tools that are the simplest to setup and more importantly which are the most accessible to begin making tests without prior testing experience.
 
-So let's start testing with this a making Coral rock? :)
+So let's start testing and make Coral rock? :)
