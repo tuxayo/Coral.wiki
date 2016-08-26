@@ -153,3 +153,11 @@ I tried lower level tests:
 Doable with Codeception and Behat.
 If we don't have non coders writing tests, then it might not be that useful.
 Except if the other devs especially like the principle but it's more likely that this will be just another layer of abstraction to learn without obvious benefits.
+
+## PhpSpec
+- Only BDD style tests. It might not be wise to choose only this style.
+- Smaller userbase: less doc, answers to questions and future-proofness
+
+#### PhpSpec
+- Only BDD style tests. It might not be wise to choose only this style.
+- Smaller userbase: less doc, answers to questions and future-proofness
