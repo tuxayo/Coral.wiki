@@ -4,7 +4,7 @@ Choose a testing framework to begin building an automated test suite
 # Motivations: why do we need a test suite? (Skip if already convinced)
 - detect regressions on the most critical use cases and features to ensure that they never break.
 - detect regressions earlier to allow the developer that already has the context to fix them immediately. Instead of someone else much later who will spend more time to understand what went wrong.
-- spend less time testing manually the most common use cases.
+- spend less time manually testing the most common use cases.
   - important when some of the features require dozens of clicks and more than 20 sec to be tested (setting up the DB in a particular state) which is tedious, error prone and can't be done after each change.
   - even more important considering the amount of refactoring work that must be done and that the lowest layers can impact all the features.
   - as the test suite will become more comprehensive the QA work before each release will stay constant or will decrease (depending on the test coverage). While without automated tests, it will increase thus making harder to release as time goes on.
