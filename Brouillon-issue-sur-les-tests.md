@@ -67,7 +67,7 @@ Before making a test we need to choose our tools.
 - easy to use
   The tools should allow use to quickly write reliable tests even without requiring much testing experience
 ### Strategy
-Due to my lack of experience in PHP testing tools, the approach was to make various proof of concepts with various testing tools and approaches. The initial set was chosen after asking and discussing at various moment on the IRC channels #php@freenode and #programming@freenode to know what was the "state of the art" in PHP testing.
+Due to my lack of experience in PHP testing tools, the approach was to make various proof of concepts with various testing tools and approaches. The initial set was chosen after asking and discussing at various moment on the IRC channels #php@freenode and #programming@freenode to know what was the "state of the art" in PHP testing and how to deal with legacy apps.
 
 
 # Proofs of concept
