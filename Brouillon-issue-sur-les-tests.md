@@ -11,7 +11,7 @@ Choose a testing framework to begin building an automated test suite
 - less risk of breaking something else when doing a hotfix.
 - document the most common and some complex use cases for the developers. Useful when not knowing well the domain (ERMS) and Coral. It allows to integrate new devs easier reassure them about not breaking everything without noticing it.
 - easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (`mysql` API dropped in PHP 7, [default date values changes](https://github.com/Coral-erm/Coral/issues/50) in MariaDB/MySQL)
-- have complex and reproducible performance benchmarks
+- make comprehensive and reproducible performance benchmarks
 - as Coral will grow in features, complexity and users, the benefits of having a more and more comprehensive test suite will increase. It's already risky to touch the lower layers without breaking something far away from there that will only (hopefully) be detected in the QA phase before the next release (mysql→mysqli migration). Thus having to test everything manually is a barrier to refactoring. Refactoring is essential on the long run to improve the code quality and prevent the codebase to become "untouchable".
 
 ## Short/mid term tasks that are hampered by the absence of tests
