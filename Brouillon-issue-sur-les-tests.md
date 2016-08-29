@@ -54,6 +54,7 @@ Due to my lack of experience in PHP testing tools, the approach was to make vari
 The test in itself was simply to create a resource and delete it. As a consequence, login in is also required.
 
 To try running the test, checkout on my different branches.
+
 `git remote add tuxayo https://github.com/tuxayo/Coral.git`
 
 `git fetch tuxayo`
