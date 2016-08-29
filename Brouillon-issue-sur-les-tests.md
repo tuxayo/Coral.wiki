@@ -11,8 +11,17 @@
 - as Coral will grow in features, complexity and users, the benefits of having a more and more comprehensive test suite will increase. It's already risky to touch the lower layers without breaking something far away from there that will only (hopefully) be detected in the QA phase before the next release (mysql→mysqli migration). Thus having to test everything manually is a barrier to refactoring. Refactoring is essential on the long run to improve the code quality and prevent the codebase to become "untouchable".
 
 ## Short/mid term tasks that are hampered by the absence of tests
-### database merge (between all modules)
-It could potentially introduce regressions in every part of the app. If started now, this work would require a huge amount of manual testing of the main feature at many stages of the process. Having them automated would allow to save a lot of time + fix regressions just after they were introduced instead of hours/days latter.
+### database merge (between all modules) #65
+It could potentially introduce regressions in every part of the app. If started now, this work would require a huge amount of manual testing of the main features at many stages of the refactoring process. Having them automated would allow to save a lot of time + fix regressions just after they were introduced instead of hours/days latter.
+
+### separate view from logic #78
+There are some screens that are difficult/long to access and having automated tests would allow to easily check that the functionality works + taking a screenshot from the test would help to check that the page looks good.
+
+### integrating quickly the finished work
+We have a significant backlog of PRs to merge.
+- Having tests on the most important features would give more confidence in merging.
+In the long term having a comprehensive test suite will allow us to move towards [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) because we are at least to some extent in the "integration hell" (without even doing big refactorings)
+- Having tests on the new feature/area refactored will ease the review process and give more confidence when syncing the branch with master
 
 # How to test?
 Here are diagrams that represent the situation and the possible testing strategy.
@@ -159,7 +168,7 @@ I tried lower level tests:
 - but the server responds HTML even in AJAX requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
 - lower level tests don't cover the JS which contains a decent part of the logic (and most user input validation, yes, client side T_T)
 - they don't cover that the HTML is not totally broken. A lot of refactoring is needed to separate the logic and the view (hundred lines multiple php files that output part by part the page) so regressions on that side will be expected.
-- the aim is to automate the manual checking (installer, critical workflows) that is systematically done and consuming our low QA resources (delaying releases and pull request merges)
+- the aim is to automate the manual checking (**installer**, critical workflows) that is systematically done and consuming our low QA resources (delaying releases and pull request merges)
 
 ## BDD syntax (Gherkin)
 Doable with Codeception and Behat.
