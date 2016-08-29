@@ -155,8 +155,9 @@ See [TESTS.md](https://github.com/tuxayo/Coral/blob/experimental-codeception/TES
 #### Supports low level tests (unit, integration, etc)
 #### Wait automatically for the page+Ajax to finish loading
 In almost all the cases where one would manually wait otherwise.
-#### One can easily define helpers for all tests.
-Helpers are just function to help doing some task.
+#### One can easily define helpers for all tests to share code and have cleaner tests
+
+Helpers are just functions to help doing some task.
 For tests it would be for example combining things that often come together.
 For example, waiting for the Ajax to finish before filling a form.
 #### when a tests fails, automatically takes a screenshot and keeps the HTML source code in the page
