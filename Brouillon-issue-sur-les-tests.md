@@ -43,7 +43,7 @@ I insist that **A→B means that A depends on B**.
 
 To sum up this potentially confusing diagram: We can't start doing tests bellow the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. Because the code is currently not testable.
 
-GUI have their own long term issues, they don't scale well.
+GUI tests have their own long term issues, they don't scale well.
 - testing multiple variations of a same scenario will be slow to write
 - a comprehensive GUI test suite will be slow to run so it can't be ran every few minutes when developing
 - maintenance cost when changing the GUI
