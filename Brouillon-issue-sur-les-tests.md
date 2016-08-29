@@ -14,6 +14,11 @@
 ### database merge (between all modules) #65
 It could potentially introduce regressions in every part of the app. If started now, this work would require a huge amount of manual testing of the main features at many stages of the refactoring process. Having them automated would allow to save a lot of time + fix regressions just after they were introduced instead of hours/days latter.
 
+### Deduplicate common code
+For example in `*/admin/classes/`
+
+Same problems as for merging the DB
+
 ### separate view from logic #78
 There are some screens that are difficult/long to access and having automated tests would allow to easily check that the functionality works + taking a screenshot from the test would help to check that the page looks good.
 
