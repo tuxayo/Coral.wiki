@@ -1,3 +1,6 @@
+Issue title:
+Choose a testing framework to begin building an automated test suite
+
 # Motivations: why do we need a test suite? (Skip if already convinced)
 - detect regressions on the most critical use cases and features to ensure that they never break.
 - detect regressions earlier to allow the developer that already has the context to fix them immediately. Instead of someone else much later who will spend more time to understand what went wrong.
