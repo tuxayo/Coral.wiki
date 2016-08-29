@@ -101,7 +101,7 @@ See [TESTS.md](https://github.com/tuxayo/Coral/blob/experimental-php-unit-browse
 ### Cons
 - Most features are a bit hard to test because of heavy use of Ajax
 e.g. seeing the lists/indexes. Because we have to see the source code or use the browser network tool to know which url and which parms allow to see stuff.
-- Still horrible: Many features are **extremely hard** to test
+- Many features are **extremely hard** to test
   - forms: almost all are triggered by Ajax to perform some validation
     - e.g. with resources it's not possible to use the browser network tool to easily capture the params due to the manual redirection made by the JS.
        So the other way is to inspect the JS and HTML to find what will be the request. Something went wrong and I managed to create a resource without any data and it's page is empty and the not even the delete button show up...
