@@ -134,17 +134,15 @@ While a browser emulator will find the text of the error message and consider th
 #### Allows for a decent code coverage
 Compared to a browse emulator which will missing many server side code if one doesn't does many Ajax calls manually.
 ### Cons
-# Ajax can be a bit hard to handle (wait for content or form to have loaded) but the custom helper functions to deal with that are already written.
-  ~~So it's just paying attention to what is made with Ajax and needs some precautions~~
-  There are still some edge cases that will cause random failures.
+#### Doesn't automatically wait for page having loaded
+Which makes hard to deal with Ajax.
+I managed to make a helper function that works quite well to wait for the page to be ready but there are still some edge cases that will cause random failures. And one have to think to use the helper function for most of the pages.
+When changing the language in the test, before login in, it took some time to make work required some ugly (and potentially unreliable) sleep.
+Codeception handled that seamlessly.
 
 #### Slow runtime
 Having dozens of tests will take several minutes to run
 
-#### Doesn't automatically wait for page having loaded
-I managed to make a helper function that works quite well to wait for the page to be ready but there are still some edge cases that will cause random failures. And one have to think to use the helper function for most of the pages.
-When changing the language in the test, before login in, it took some time to make work required some ugly (and potentially unreliable) sleep.
-Codeception handled that seamlessly.
 
 
 ## Codeception + real browser (PhantomJS)
