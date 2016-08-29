@@ -87,7 +87,7 @@ To try running the test, checkout on my different branches.
 
 `git checkout experimental-php-unit-browser-emulator`
 
-See `TEST.md` for setup and usage instructions + details about the components involved.
+See [TESTS.md](https://github.com/tuxayo/Coral/blob/experimental-php-unit-browser-emulator/TESTS.md) for setup and usage instructions + details about the components involved.
 ### Pros
 - supports low level tests (unit, integration, etc)
 - fast runtime
@@ -118,7 +118,7 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
 
 `git checkout experimental-php-unit-real-browser`
 
-See `TEST.md` for setup and usage instructions + details about the components involved.
+See [TESTS.md](https://github.com/tuxayo/Coral/blob/experimental-php-unit-real-browser/TESTS.md) for setup and usage instructions + details about the components involved.
 ### Pros
 #### Supports low level tests (unit, integration, etc)
 #### Same behavior as the real app
@@ -141,12 +141,13 @@ Having dozens of tests will take several minutes to run
 For changing the language it took some time to make work required some ugly (and potentially unreliable) sleep.
 Codeception handled that seamlessly.
 
+
 ## Codeception + real browser (PhantomJS)
 [See the code with config and documentation](https://github.com/Coral-erm/Coral/commit/8f1fe14567b4aeaa6e2fbda63c48f350d68fd685) or [only the test file](https://github.com/tuxayo/Coral/blob/experimental-codeception/tests/acceptance/ResourcesCept.php)
 
 `git checkout experimental-codeception`
 
-See `TEST.md` for setup and usage instructions + details about the components involved.
+See [TESTS.md](https://github.com/tuxayo/Coral/blob/experimental-codeception/TESTS.md)  for setup and usage instructions + details about the components involved.
 ### Pros
 #### Supports low level tests (unit, integration, etc)
 #### Wait automatically for the page+Ajax to finish loading
