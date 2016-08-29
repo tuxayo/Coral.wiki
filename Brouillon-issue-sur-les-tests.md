@@ -106,7 +106,7 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
     - e.g. with resources it's not possible to use the browser network tool to easily capture the params due to the manual redirection made by the JS.
        So the other way is to inspect the JS and HTML to find what will be the request. Something went wrong and I managed to create a resource without any data and it's page is empty and the not even the delete button show up...
     - A lot of time(one have to always take into account what is Ajax and what is not)
-    - Not very reliable results because on can forget to add params in forms that the front end actually enforces → can do things impossible in the really and break Coral.
+    - Not very reliable results because one can forget to add params in forms that the front end actually enforces → can do things impossible in the really and break Coral.
     - The test don't really show what a user it doing as there are steps to compensate the lack of JS everywhere. (raw requests, requests to Ajax content)
 - Impossible to test many things
     - It can't be useful to cover the views enough to refactor/separate them from the logic.
