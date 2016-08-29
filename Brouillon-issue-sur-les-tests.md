@@ -81,7 +81,10 @@ To try running the test, checkout on my different branches.
 
 `git checkout BRANCH_NAME`
 
+
 ## PHPUnit + browser emulator (wrapper for HTTP request + HTML parser, not a real browser)
+[See the code](https://github.com/Coral-erm/Coral/compare/master...tuxayo:experimental-php-unit-browser-emulator)
+
 `git checkout experimental-php-unit-browser-emulator`
 
 See `TEST.md` for setup and usage instructions + details about the components involved.
@@ -112,6 +115,7 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
 
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
 PHPUnit + Mink + PhantomJS
+[See the code](https://github.com/Coral-erm/Coral/compare/master...tuxayo:experimental-php-unit-real-browser)
 
 `git checkout experimental-php-unit-real-browser`
 
