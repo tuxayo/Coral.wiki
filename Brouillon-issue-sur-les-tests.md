@@ -143,6 +143,9 @@ Codeception handled that seamlessly.
 #### Slow runtime
 Having dozens of tests will take several minutes to run
 
+#### Issue with our strange menu link
+Browsers dev tools show that the link itself doesn't have an area.
+That's why it's not directly clickable with Mink (the lib in the PHPUnit + real browser PoC) and one must click on the inner div. (with the CSS selector provided to the click function)
 
 
 ## Codeception + real browser (PhantomJS)
@@ -164,12 +167,10 @@ Like waiting for the Ajax to finish before filling a form.
 
 #### Handles without issue our strange menu links
 Browsers dev tools show that the link itself doesn't have an area.
-That's why it's not directly clickable with Mink and one must use click on the inner div.
-Hopefully "only" the links of the menus are like this.
 
 #### Less prone to randomly failing tests (flaky tests)
 The final version of the test has been ran over 9000 times without issues. (except for something strange, see cons)
-It's usually a bit hard avoid having flaky tests but it seems that Codeception manages to handle for us most of the case where one would have to do a specific check like `waitForText` or `waitForElement`.
+It's usually a bit hard avoid having flaky tests but it seems that Codeception manages to handle for us most of the cases where one would have to do a specific check like `waitForText` or `waitForElement`.
 
 ### Cons
 #### Slow runtime
