@@ -143,7 +143,7 @@ Codeception handled that seamlessly.
 #### Slow runtime
 Having dozens of tests will take several minutes to run
 
-#### Issue with our strange menu link
+#### Issue with our strange menu links
 Browsers dev tools show that the link itself doesn't have an area.
 That's why it's not directly clickable with Mink (the lib in the PHPUnit + real browser PoC) and one must click on the inner div. (with the CSS selector provided to the click function)
 
