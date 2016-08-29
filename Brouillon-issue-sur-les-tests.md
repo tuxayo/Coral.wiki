@@ -114,7 +114,6 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
 
 
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
-PHPUnit + Mink + PhantomJS
 [See the code](https://github.com/Coral-erm/Coral/compare/master...tuxayo:experimental-php-unit-real-browser)
 
 `git checkout experimental-php-unit-real-browser`
