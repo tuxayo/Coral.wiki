@@ -137,7 +137,7 @@ Compared to a browse emulator which will missing many server side code if one do
 #### Doesn't automatically wait for page having loaded
 Which makes hard to deal with Ajax.
 I managed to make a helper function that works quite well to wait for the page to be ready but there are still some edge cases that will cause random failures. And one have to think to use the helper function for most of the pages.
-When changing the language in the test, before login in, it took some time to make work required some ugly (and potentially unreliable) sleep.
+When changing the language in the test, before login in, it took some time to make it work required some ugly (and potentially unreliable) sleep.
 Codeception handled that seamlessly.
 
 #### Slow runtime
