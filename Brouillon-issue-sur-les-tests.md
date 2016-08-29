@@ -110,9 +110,9 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
     - The test don't really show what a user it doing as there are steps to compensate the lack of JS everywhere. (raw requests, requests to Ajax content)
 - Impossible to test many things
     - It can't be useful to cover the views enough to refactor/separate them from the logic.
-- no Ajax, so we have to use the Ajax requests URLs directly
-  Cost in time to pay attention of was is Ajax and what is not.
-  Can't just navigate as if one was on a real browser, so it takes more steps to see the data we want.
+- no Ajax, so we have to use the Ajax requests URLs directly.
+  - Cost in time to pay attention of was is Ajax and what is not.
+  - Can't just navigate as if one was on a real browser, so it takes more steps to see the data we want.
 - HTML not the same because a real browser fix it.
   Thus it may(e.g. happens with tables) will add tags (e.g. tbody) and CSS selectors that work on a real browser might not in the emulator.
 
