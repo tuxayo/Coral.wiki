@@ -7,7 +7,7 @@
   - as the test suite will become more comprehensive the QA work before each release will stay constant or will decrease (depending on the test coverage). While without automated tests, it will increase thus making harder to release as time goes on.
   - less risk of breaking something else when doing a hotfix.
 - document the most common and some complex use cases for the developers. Useful when not knowing well the domain (eRMs) and Coral. It allows to integrate new devs easier reassure them about not breaking everything without noticing it.
-- easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (mysql API dropped in PHP 7, [default date values changes](https://github.com/Coral-erm/Coral/issues/50) in MariaDB/MySQL)
+- easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (`mysql` API dropped in PHP 7, [default date values changes](https://github.com/Coral-erm/Coral/issues/50) in MariaDB/MySQL)
 - as Coral will grow in features, complexity and users, the benefits of having a more and more comprehensive test suite will increase. It's already risky to touch the lower layers without breaking something far away from there that will only (hopefully) be detected in the QA phase before the next release (mysql→mysqli migration). Thus having to test everything manually is a barrier to refactoring. Refactoring is essential on the long run to improve the code quality and prevent the codebase to become "untouchable".
 
 ## Short/mid term tasks that are hampered by the absence of tests
@@ -20,8 +20,10 @@ There are some screens that are difficult/long to access and having automated te
 ### integrating quickly the finished work
 We have a significant backlog of PRs to merge.
 - Having tests on the most important features would give more confidence in merging.
-In the long term having a comprehensive test suite will allow us to move towards [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) because we are at least to some extent in the "integration hell" (without even doing big refactorings)
-- Having tests on the new feature/area refactored will ease the review process and give more confidence when syncing the branch with master
+In the long term having a comprehensive test suite will allow us to move towards [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) because we are already to some extent in the "integration hell" (without even doing big refactorings)
+- Having tests on the new feature/area refactored will ease the review process and give more confidence when syncing the branch with master.
+
+### releasing the next version
 
 # How to test?
 Here are diagrams that represent the situation and the possible testing strategy.
@@ -168,7 +170,7 @@ I tried lower level tests:
 - but the server responds HTML even in AJAX requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
 - lower level tests don't cover the JS which contains a decent part of the logic (and most user input validation, yes, client side T_T)
 - they don't cover that the HTML is not totally broken. A lot of refactoring is needed to separate the logic and the view (hundred lines multiple php files that output part by part the page) so regressions on that side will be expected.
-- the aim is to automate the manual checking (**installer**, critical workflows) that is systematically done and consuming our low QA resources (delaying releases and pull request merges)
+- the aim is to automate the manual checking (installer, main features) that is systematically done and consuming our low QA resources (delaying releases and pull request merges)
 
 ## BDD syntax (Gherkin)
 Doable with Codeception and Behat.
