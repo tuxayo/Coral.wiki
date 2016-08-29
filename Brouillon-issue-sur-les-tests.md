@@ -110,8 +110,8 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
     - The test don't really show what a user it doing as there are steps to compensate the lack of JS everywhere. (raw requests, requests to Ajax content)
 - Impossible to test many things
     - It can't be useful to cover the views enough to refactor/separate them from the logic.
-- no AJAX, so we have to use the AJAX requests URLs directly
-  Cost in time to pay attention of was is AJAX and what is not.
+- no Ajax, so we have to use the Ajax requests URLs directly
+  Cost in time to pay attention of was is Ajax and what is not.
   Can't just navigate as if one was on a real browser, so it takes more steps to see the data we want.
 - HTML not the same because a real browser fix it.
   Thus it may(e.g. happens with tables) will add tags (e.g. tbody) and CSS selectors that work on a real browser might not in the emulator.
@@ -183,7 +183,7 @@ On over 12000 test run on that stack, this issue happened a handful of times and
 # Other tools/techniques considered (skip if you don't have much time)
 ## Why not just HTTP requests tests ?
 I tried lower level tests:
-- but the server responds HTML even in AJAX requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
+- but the server responds HTML even in Ajax requests so I need to parse HTML to check the response and the most efficient tools (and easier to use by the other devs with low testing XP) are the GUI test tools
 - lower level tests don't cover the JS which contains a decent part of the logic (and most user input validation, yes, client side T_T)
 - they don't cover that the HTML is not totally broken. A lot of refactoring is needed to separate the logic and the view (hundred lines multiple php files that output part by part the page) so regressions on that side will be expected.
 - the aim is to automate the manual checking (installer, main features) that is systematically done and consuming our low QA resources (delaying releases and pull request merges)
