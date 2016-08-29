@@ -183,10 +183,10 @@ On over 12000 test runs on that stack, this issue happened a handful of times an
 
 # Other tools/techniques considered (skip if you don't have much time)
 ## Why not just HTTP requests tests ?
-I tried lower level tests:
-- but the server responds HTML even in Ajax requests so I need to parse HTML to check the response and the most efficient tools (and easier to use) are the GUI test tools
-- lower level tests don't cover the JS which contains a decent part of the logic (and most user input validation, yes, client side T_T)
-- they don't cover that the HTML is not totally broken. A lot of refactoring is needed to separate the logic and the view (hundred lines multiple php files that output part by part the page) so regressions on that side will be expected.
+It was tried but:
+- the server responds HTML even in Ajax requests so I need to parse HTML to check the response and the most efficient tools (and easier to use) are the GUI test tools
+- they don't cover the JS which contains a decent part of the logic (and most user input validation)
+- they don't cover that the HTML is not totally broken. A lot of refactoring is needed to separate the logic and the view so regressions on that side are to be expected.
 - the aim is to automate the manual checking (installer, main features) that is systematically done and consuming our low QA resources (delaying releases and pull request merges)
 
 ## BDD syntax (Gherkin)
