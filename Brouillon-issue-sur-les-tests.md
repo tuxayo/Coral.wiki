@@ -26,7 +26,7 @@ There are some screens that are difficult/long to access and having automated te
 We have a significant backlog of PRs to merge.
 - Having tests on the most important features would give more confidence in merging.
 In the long term having a comprehensive test suite will allow us to move towards [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) because we are already to some extent in the "integration hell" (without even doing big refactorings)
-- Having tests on the new feature/area refactored will ease the review process and give more confidence when syncing the branch with master.
+- Having tests on the new feature/area refactored will ease the review process and give more confidence when syncing the branch with master and solving conflicts.
 
 ### releasing the next version
 
