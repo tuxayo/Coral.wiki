@@ -139,6 +139,8 @@ For changing the language it took some time to make work required some ugly (and
 Codeception handled that seamlessly.
 
 ## Codeception + real browser (PhantomJS)
+[See the code with config and documentation](https://github.com/Coral-erm/Coral/commit/8f1fe14567b4aeaa6e2fbda63c48f350d68fd685) or [only the test file](https://github.com/tuxayo/Coral/blob/experimental-codeception/tests/acceptance/ResourcesCept.php)
+
 `git checkout experimental-codeception`
 
 See `TEST.md` for setup and usage instructions + details about the components involved.
