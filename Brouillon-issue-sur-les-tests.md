@@ -177,7 +177,7 @@ It's usually a bit hard avoid having flaky tests but it seems that Codeception m
 Having dozens of tests will take several minutes to run.
 #### PhantomJS can freeze a some times
 During all the days of working on that stack, few times PhantomJS ended up waiting indefinitely for the page to load.
-The workaround is too relaunch PhantomJS and the test run (which would have failed)
+The workaround is to relaunch PhantomJS and the test run (which would have failed)
 The reason for this still remains a mystery, from what I recall it didn't happened with PHPUnit + Mink + PhantomJS.
 On over 12000 test run on that stack, this issue happened a handful of times and there were two series of 3100 and 6000 consecutive runs that worked without any issue (running them is a loop is a good way to check there robustness)
 
