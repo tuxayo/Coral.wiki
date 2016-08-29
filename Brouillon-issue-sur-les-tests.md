@@ -159,7 +159,7 @@ In almost all the cases where one would manually wait otherwise.
 
 Helpers are just functions to help doing some task.
 For tests it would be for example combining things that often come together.
-For example, waiting for the Ajax to finish before filling a form.
+Like waiting for the Ajax to finish before filling a form.
 #### when a tests fails, automatically takes a screenshot and keeps the HTML source code in the page
 
 #### Handles without issue our strange menu links
