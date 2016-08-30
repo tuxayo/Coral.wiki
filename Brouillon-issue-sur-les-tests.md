@@ -144,7 +144,7 @@ Even bugs like https://github.com/Coral-erm/Coral/issues/73
 Because if the HTML is broken enough so that the error message is not visible, the test will fail.
 While a browser emulator will find the text of the error message and consider that it's here.
 #### Allows for a decent code coverage
-Compared to a browser emulator it will miss many server side code if one doesn't do many Ajax calls manually.
+Compared to a browser emulator it will miss many server side code if one doesn't do many optional Ajax calls manually.
 ### Cons
 #### Doesn't automatically wait for page having loaded
 Which makes hard to deal with Ajax.
