@@ -21,9 +21,8 @@ We need tests in Coral. GUI tests are the most efficient way to start testing. C
 ### database merge (between all modules) #65
 It could potentially introduce regressions in every part of the app. If started now, this work would require a huge amount of manual testing of the main features at many stages of the refactoring process. Having them automated would allow to save a lot of time + fix regressions just after they were introduced instead of hours/days latter.
 
-### Deduplicate common code
-For example in `*/admin/classes/`
-TODO add more details to clarify
+### deduplicate common code
+For example in `*/admin/classes/` for each module we have many identical(or almost) classes.
 
 Same problems as for merging the DB
 
@@ -37,7 +36,11 @@ In the long term having a comprehensive test suite will allow us to move towards
 - Having tests on the new feature/area refactored will ease the review process and give more confidence when syncing the branch with master and solving conflicts.
 
 ### releasing the next version
-TODO add detail to clarify
+If someone wants to test Coral with different versions of PHP, MariaDB, MySQL, it's gonna be tedious.
+
+Same when regressions will be discovered and fixes are added. Someone will have to test again many stuff to be sure that the fixes didn't break something else.
+
+Same for the person testing that the upgrade from the previous release works.
 
 # How to test?
 Here are diagrams that represent the situation and the possible testing strategy.
