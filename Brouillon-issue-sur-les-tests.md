@@ -1,6 +1,9 @@
 Issue title:
 Choose a testing framework to begin building an automated test suite
 
+# TL;DR
+We need tests in Coral. GUI tests are the most efficient way to start testing. Codeception is the best option for GUI testing.
+
 # Motivations: why do we need a test suite? (skip if already convinced)
 - detect regressions on the most critical use cases and features to ensure that they never break.
 - detect regressions earlier to allow the developer that already has the context to fix them immediately. Instead of someone else much later who will spend more time to understand what went wrong.
@@ -9,7 +12,7 @@ Choose a testing framework to begin building an automated test suite
   - even more important considering the amount of refactoring work that must be done and that the lowest layers can impact all the features.
   - as the test suite will become more comprehensive the QA work before each release will stay constant or will decrease (depending on the test coverage). While without automated tests, it will increase thus making harder to release as time goes on.
 - less risk of breaking something else when doing a hotfix.
-- document the most common and some complex use cases for the developers. Useful when not knowing well the domain (ERMS) and Coral. It allows to integrate new devs easier reassure them about not breaking everything without noticing it.
+- document the most common and some complex use cases for the developers. Useful when not knowing well the domain (ERMS) and Coral. It allows to integrate new devs easier and reassure them about not breaking everything without noticing it.
 - easily test with multiple versions of PHP, MariaDB/MySQL and reduce  the cost of supporting a new DBMS. Over the years it will avoid some bad surprises (`mysql` API dropped in PHP 7, [default date values changes](https://github.com/Coral-erm/Coral/issues/50) in MariaDB/MySQL)
 - make comprehensive and reproducible performance benchmarks
 - as Coral will grow in features, complexity and users, the benefits of having a more and more comprehensive test suite will increase. It's already risky to touch the lower layers without breaking something far away from there that will only (hopefully) be detected in the QA phase before the next release (mysql→mysqli migration). Thus having to test everything manually is a barrier to refactoring. Refactoring is essential on the long run to improve the code quality and prevent the codebase to become "untouchable".
@@ -20,6 +23,7 @@ It could potentially introduce regressions in every part of the app. If started 
 
 ### Deduplicate common code
 For example in `*/admin/classes/`
+TODO add more details to clarify
 
 Same problems as for merging the DB
 
@@ -33,6 +37,7 @@ In the long term having a comprehensive test suite will allow us to move towards
 - Having tests on the new feature/area refactored will ease the review process and give more confidence when syncing the branch with master and solving conflicts.
 
 ### releasing the next version
+TODO add detail to clarify
 
 # How to test?
 Here are diagrams that represent the situation and the possible testing strategy.
@@ -41,7 +46,7 @@ I insist that **A→B means that A depends on B**.
 ![diagram-plan-for-tests_300_dpi](https://cloud.githubusercontent.com/assets/2678215/17961518/89049f92-6aac-11e6-8b20-9f8ab9ae789a.png)
 [source (ODG format)](https://github.com/Coral-erm/Coral/files/437356/plan-for-tests-diagram.zip)
 
-To sum up this potentially confusing diagram: We can't start doing tests bellow the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. Because the code is currently not testable.
+To sum up this potentially confusing diagram: We can't start doing tests below the HTTP request level (except for maybe some small areas of the code), let's not even think of unit tests. Because the code is currently not testable.
 
 GUI tests have their own long term issues, they don't scale well.
 - testing multiple variations of a same scenario will be slow to write
@@ -113,15 +118,15 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
     - e.g. with resources it's not possible to use the browser network tool to easily capture the params due to the manual redirection made by the JS.
        So the other way is to inspect the JS and HTML to find what will be the request. Something went wrong and I managed to create a resource without any data and it's page is empty and the not even the delete button show up...
     - A lot of time(one have to always take into account what is Ajax and what is not)
-    - Not very reliable results because one can forget to add params in forms that the front end actually enforces → can do things impossible in the really and break Coral.
+    - Not very reliable results because one can forget to add params in forms that the front end actually enforces → can do things impossible in a browser and break Coral.
     - The test don't really show what a user it doing as there are steps to compensate the lack of JS everywhere. (raw requests, requests to Ajax content)
 - Impossible to test many things
     - It can't be useful to cover the views enough to refactor/separate them from the logic.
 - no Ajax, so we have to use the Ajax requests URLs directly.
   - Cost in time to pay attention of was is Ajax and what is not.
   - Can't just navigate as if one was on a real browser, so it takes more steps to see the data we want.
-- HTML not the same because a real browser fix it.
-  Thus it may(e.g. happens with tables) will add tags (e.g. tbody) and CSS selectors that work on a real browser might not in the emulator.
+- HTML not the same because a real browser fixes it.
+  Thus it may(e.g. happens with tables) will add tags (e.g. tbody) and CSS selectors which work on a real browser might not in the emulator.
 
 
 ## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
@@ -139,7 +144,7 @@ Even bugs like https://github.com/Coral-erm/Coral/issues/73
 Because if the HTML is broken enough so that the error message is not visible, the test will fail.
 While a browser emulator will find the text of the error message and consider that it's here.
 #### Allows for a decent code coverage
-Compared to a browse emulator which will missing many server side code if one doesn't does many Ajax calls manually.
+Compared to a browser emulator it will miss many server side code if one doesn't do many Ajax calls manually.
 ### Cons
 #### Doesn't automatically wait for page having loaded
 Which makes hard to deal with Ajax.
