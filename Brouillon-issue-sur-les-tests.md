@@ -1,3 +1,10 @@
+Previous version:
+https://public.etherpad-mozilla.org/p/coral-automated-tests
+
+Preview of what the issue will look like
+https://github.com/tuxayo/Coral/wiki/Brouillon-issue-sur-les-tests
+
+DRAFT to propose changes_____________________________________________________
 Issue title:
 Choose a testing framework to begin building an automated test suite
 
@@ -83,8 +90,12 @@ To try running the test, checkout on my different branches.
 
 `git fetch tuxayo`
 
-`git checkout BRANCH_NAME`
+`git checkout BRANCH_NAME` % lister les branches pertinentes dès maintenant
 
+Branches:
+`experimental-php-unit-browser-emulator`
+`experimental-php-unit-real-browser`
+`experimental-codeception`
 
 ## PHPUnit + browser emulator (wrapper for HTTP request + HTML parser, not a real browser)
 [See the code](https://github.com/Coral-erm/Coral/compare/master...tuxayo:experimental-php-unit-browser-emulator)
