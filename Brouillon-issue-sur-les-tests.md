@@ -187,6 +187,13 @@ Browsers dev tools show that the link itself doesn't have an area.
 The final version of the test has been ran over 9000 times without issues. (except for something strange, see cons)
 It's usually a bit hard avoid having flaky tests but it seems that Codeception manages to handle for us most of the cases where one would have to do a specific check like `waitForText` or `waitForElement`.
 
+#### Displays nicely the tests steps
+Useful to debug or as a **documentation** to learn some complex features.
+
+With the option `-vv`
+
+![](https://cloud.githubusercontent.com/assets/2678215/18161613/e9c4044a-7032-11e6-8393-698f45f2fa28.png)
+
 ### Cons
 #### Slow runtime
 Having dozens of tests will take several minutes to run.
