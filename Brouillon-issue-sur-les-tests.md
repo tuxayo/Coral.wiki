@@ -1,6 +1,3 @@
-Issue title:
-Choose a testing framework to begin building an automated test suite
-
 # TL;DR
 We need tests in Coral. GUI tests are the most efficient way to start testing. Codeception is the best option for GUI testing.
 
