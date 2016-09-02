@@ -31,7 +31,7 @@ CREATE DATABASE coral_reporting_prod;
 GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
 ```
 
-## Create config files and data directories
+## Create config files and set data directories permissions
 ```shell
 touch resources/admin/configuration.ini
 chmod a+rw resources/admin/configuration.ini
