@@ -6,4 +6,10 @@
   - gettext (Linux: gettext.so in `php.ini` WAMP: enable `php_gettext`)
   - mysqli
 
+# Install
+## Latest release
+http://coral-erm.org/download/
+## From master: For developers and beta testers only
+`git clone git@github.com:Coral-erm/Coral.git`
+
 
