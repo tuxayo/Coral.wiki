@@ -32,7 +32,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'local
 ```
 
 ## Create config files and data directories
-```bash
+```shell
 touch resources/admin/configuration.ini
 chmod a+rw resources/admin/configuration.ini
 chmod a+w resources/attachments
