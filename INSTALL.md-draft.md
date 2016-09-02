@@ -29,7 +29,29 @@ CREATE DATABASE coral_usage_prod;
 GRANT SELECT, INSERT, UPDATE, DELETE ON coral_usage_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
 CREATE DATABASE coral_reporting_prod;
 GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
-
-
 ```
 
+## Create config files and data directories
+```bash
+touch resources/admin/configuration.ini
+chmod a+rw resources/admin/configuration.ini
+chmod a+w resources/attachments
+
+touch licensing/admin/configuration.ini
+chmod a+rw licensing/admin/configuration.ini
+
+touch management/admin/configuration.ini
+chmod a+rw management/admin/configuration.ini
+chmod a+w management/documents/
+
+touch organizations/admin/configuration.ini
+chmod a+rw organizations/admin/configuration.ini
+
+touch usage/admin/configuration.ini
+chmod a+rw usage/admin/configuration.ini
+chmod a+w usage/archive/
+chmod a+w usage/sushistore/
+
+touch reports/admin/configuration.ini
+chmod a+rw reports/admin/configuration.ini
+```
