@@ -14,16 +14,22 @@ http://coral-erm.org/download/
 `git clone git@github.com:Coral-erm/Coral.git`
 
 ## Create databases
-```bash
-DB_ADMIN="MY_USERNAME"
-ADMIN_PASS="MY_PASSPHRASE"
-CORAL_DB_USER="MY_USERNAME"
-CORAL_DB_PASS="MY_PASSPHRASE"
-for module in auth resources licensing management organizations usage reports
-do
-  mysql -u $DB_ADMIN -p$ADMIN_PASS -e "CREATE DATABASE IF NOT EXISTS coral_$module_prod;"
-  mysql -u $DB_ADMIN -p$ADMIN_PASS -e "CREATE DATABASE coral_$module_prod;"
-  mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON coral_"$module"_prod.* TO '$CORAL_DB_USER'@'localhost' IDENTIFIED BY '$CORAL_DB_PASS';"
-done
+```sql
+CREATE DATABASE coral_auth_prod;
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_auth_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
+CREATE DATABASE coral_resources_prod;
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_resources_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
+CREATE DATABASE coral_licensing_prod;
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_licensing_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxx';
+CREATE DATABASE coral_management_prod;
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_management_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxx';
+CREATE DATABASE coral_organizations_prod;
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_organizations_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
+CREATE DATABASE coral_usage_prod;
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_usage_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
+CREATE DATABASE coral_reporting_prod;
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
+
+
 ```
 
