@@ -55,3 +55,7 @@ chmod a+w usage/sushistore/
 touch reports/admin/configuration.ini
 chmod a+rw reports/admin/configuration.ini
 ```
+## Modules
+We suppose that the coral base url is http://example.org/coral/
+## Auth
+Go to http://example.org/coral/auth/install/
