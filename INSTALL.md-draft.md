@@ -16,6 +16,8 @@
 http://coral-erm.org/download/
 ### From master: For developers and beta testers only
 `git clone git@github.com:Coral-erm/Coral.git`
+or
+`git clone https://github.com/tuxayo/Coral.git`
 
 ## Create databases
 ```sql
