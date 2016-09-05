@@ -22,6 +22,7 @@ or
 `git clone https://github.com/tuxayo/Coral.git`
 
 ## Create databases
+Production instance: Change the passphrase because xxxxx is not a good one!
 ```sql
 CREATE DATABASE coral_auth_prod;
 GRANT SELECT, INSERT, UPDATE, DELETE ON coral_auth_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
