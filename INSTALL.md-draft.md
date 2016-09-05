@@ -71,6 +71,6 @@ Go to http://example.org/coral/auth/install/
 Follow the instructions
 
 ### Resources
-Go to http://example.org/coral/resource/install/
+Go to http://example.org/coral/resources/install/
 
 Follow the instructions
