@@ -33,6 +33,9 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'local
 
 ## Create config files and set data directories permissions
 ```shell
+touch auth/admin/configuration.ini
+chmod a+rw auth/admin/configuration.ini
+
 touch resources/admin/configuration.ini
 chmod a+rw resources/admin/configuration.ini
 chmod a+w resources/attachments
@@ -56,6 +59,8 @@ touch reports/admin/configuration.ini
 chmod a+rw reports/admin/configuration.ini
 ```
 ## Modules
+The order is important.
+
 We suppose that the coral base url is http://example.org/coral/
-## Auth
+### Auth
 Go to http://example.org/coral/auth/install/
