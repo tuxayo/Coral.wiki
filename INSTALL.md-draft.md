@@ -1,4 +1,7 @@
-# Dependencies
+This document lists only the requirements and web install without using advanced features like external auth.
+For [manual install](https://github.com/Coral-erm/Coral/wiki/CORAL-Technical-Documentation#manual-installation) and [external auth](https://github.com/Coral-erm/Coral/wiki/CORAL-Technical-Documentation#authentication), see the two previous links.
+
+# Requirements/Dependencies
 - A working Apache, MariaDB/MySQL, PHP stack
   - nginx can replace Apache
   - Reports module not yet compatible with MySQL 5.7 #110
@@ -10,7 +13,7 @@
     - WAMP: enable `php_gettext`
   - mysqli
 
-# Install
+# Web Install
 ## Download
 ### Latest release
 http://coral-erm.org/download/
