@@ -85,3 +85,7 @@ Your Login ID: the same of the admin user that you created in the auth module.
 - Are you using the organizations module? yes
 - If so, enter the organizations database schema name: `coral_organizations_prod`
 - Are you using the usage module? yes
+
+#### Additional config settings
+- Would you like to enable alerts? yes
+- Feedback Email Address - used for email address link on Resource page and for workflow notifications: `your-own-email-for-a-dev-instance@example.org`
