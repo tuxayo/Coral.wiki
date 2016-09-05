@@ -7,7 +7,7 @@
   - gettext
     - Some Linux distros like Arch Linux: uncomment gettext.so in `php.ini`
     - Ubuntu 16:04 already installed but otherwise you would have to install the `php-gettext` package
-    - WAMP: enable `php_gettext`)
+    - WAMP: enable `php_gettext`
   - mysqli
 
 # Install
