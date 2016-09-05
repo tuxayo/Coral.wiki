@@ -126,7 +126,6 @@ organizationsDatabaseName=coral_organizations_prod
 ```
 ### Organizations
 Go to http://example.org/coral/organizations/install/
-TODO CURRENT
 
 Follow the instructions.
 
@@ -146,8 +145,18 @@ Your Login ID: the same of the admin user that you created in the auth module.
 Go to http://example.org/coral/usage/install/
 
 Follow the instructions.
-
+TODO CURRENT
 Your Login ID: the same of the admin user that you created in the auth module.
+
+#### Inter-operability and other config settings
+- Are you using the authentication module? yes
+- If so, enter authentication database schema name: `coral_auth_prod`
+- Are you using the licensing module? yes
+- Are you using the organizations module? yes
+- If so, enter the organizations database schema name: `coral_organizations_prod`
+- Are you using the resource module? yes
+- Are you going to use the outlier flagging feature when importing statistics? yes
+
 
 ### Reports
 Go to http://example.org/coral/reports/install/
