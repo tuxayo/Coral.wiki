@@ -172,4 +172,7 @@ Follow the instructions.
 
 # Additional setup before actually using some modules
 ## Resource
-Create a resource type (in the admin) before creating a resource
+Create a resource type in the admin before creating a resource.
+
+## Management
+Create a category in the admin before creating a document.
