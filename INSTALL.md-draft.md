@@ -68,9 +68,11 @@ At the end of each module install, you will be told to remove `/MY_MODULE/instal
 ### Auth
 Go to http://example.org/coral/auth/install/
 
-Follow the instructions
+Follow the instructions.
 
 ### Resources
 Go to http://example.org/coral/resources/install/
 
-Follow the instructions
+Follow the instructions.
+
+Your Login ID: the same of the admin user that you created in the auth module.
