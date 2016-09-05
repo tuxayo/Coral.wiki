@@ -179,12 +179,9 @@ Follow the instructions.
 - Delete all the `/MY_MODULE/install`
 - Ensure that all the `/MY_MODULE/admin/*` are not accessible from the web. (e.g. setup an .htaccess)
 
-# Additional setup before actually using some modules
-## Resource
-Create a resource type in the admin before creating a resource.
+## Next
+See section "Additional setup + customization"
 
-## Management
-Create a category in the admin before creating a document.
 
 # Manual Installation 
 Install database tables 
@@ -285,3 +282,61 @@ Name of the field that LDAP uses for last name – for us it’s “sn”
 1. If you are installing more than one module for interoperability you may see errors from either 
 side until both modules are installed.
 1. Join the listserv used for product updates, support, and general discussion by sending an email to listserv@listserv.nd.edu. Leave the subject line blank and include 'SUBSCRIBE CORAL-ERM Your Name' in the body; ex. SUBSCRIBE CORAL-ERM John Smith.
+
+
+
+# Additional setup + customization
+## Additional setup before actually using some modules
+### Resource
+Create a resource type in the admin before creating a resource.
+
+### Management
+Create a category in the admin before creating a document.
+
+## Resources Alerts Scheduling 
+The Resources module includes a script called `sendAlerts.php` that can be run nightly to send out 
+subscription alerts. To set it up via cron job, you will need to invoke php. You need to access the alerts page via curl or wget in order to generate emails with functional links:
+
+`0 0 * * * /usr/bin/wget http://YOUR_PATH…/coral/resources/sendAlerts.php`
+
+You will also need to verify that enableAlerts is set to Y in `/resources/admin/configuration.ini`
+
+Note that this will send an email to the feedbackEmailAddress also set in `configuration.ini`.  For 
+temporary testing purposes you may wish to change or remove this email address.  The number of days 
+in advance and other email addresses can be modified in the Alert Settings tab of the Admin page. 
+
+## Additional CORAL Resources customization options 
+
+### Payment formatting 
+To change the format of the display of amounts (e.g. use a comma in the place of a period), you can 
+modify the `/resources/directory.php` file, `integer_to_cost()` function.  The `number_format` function is a
+php function – refer to PHP documentation for more information: 
+
+http://php.net/manual/en/function.number-format.php
+
+### Date formatting 
+To change the format of the date from the US standard MM/DD/YYYY you can modify the 
+`/resources/directory.php` file, `format_date()` function.  The `date()` function is a php function – refer to 
+PHP documentation for more information: 
+
+http://php.net/manual/en/function.date.php
+
+The date will need to be convertible by the php `strtotime` function.  For European dates the `strtotime` 
+function requires dashes be used instead of slashes.  Also for the year, be sure to use Y (uppercase) for 4 
+digit year and y (lowercase) for 2 digit year. 
+
+Additionally for date formatting you will need to update a javascript file for the date picker calendar 
+functionality.  Be sure this format matches the format you set in `directory.php`! 
+`/resources/js/common.js`, line 35: 
+
+`Date.format = 'mm/dd/yyyy';`
+
+or 
+
+`Date.format = 'dd-mm-yyyy';`
+
+### Email customization 
+The templates for the workflow notification and alert emails are located in `/admin/emails/`
+
+You can modify the text in these as needed, leaving the words inside brackets `< >` as is – you can change
+where they appear but leave the format alone. 
