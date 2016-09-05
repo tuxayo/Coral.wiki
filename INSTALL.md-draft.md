@@ -164,8 +164,6 @@ Go to http://example.org/coral/reports/install/
 
 Follow the instructions.
 
-Your Login ID: the same of the admin user that you created in the auth module.
-
 ## After modules install
 ### Production instance
 - Remove write permissions on the config files
