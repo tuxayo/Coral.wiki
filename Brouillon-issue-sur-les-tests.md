@@ -230,7 +230,7 @@ Except if the other devs especially like the principle but it's more likely that
 
 It sums up a lot of the though process and the conclusions about how to start testing Coral. In the second half(from minute 23) it also addresses architectural strategies to move towards from a legacy app to more maintainable and easily testable (low level tests) one.
 
-## The talk Inverting The Testing Pyramid by Naresh Jain
+## The talk "Inverting The Testing Pyramid" by Naresh Jain
 
 [Slides](http://www.slideshare.net/nashjain/inverting-the-testing-pyramid)
 
