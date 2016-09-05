@@ -32,6 +32,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'local
 ```
 
 ## Create config files and set data directories permissions
+**Warning: A production instance should have stricter permissions for the folders than the following.**
 ```shell
 touch auth/admin/configuration.ini
 chmod a+rw auth/admin/configuration.ini
@@ -89,3 +90,10 @@ Your Login ID: the same of the admin user that you created in the auth module.
 #### Additional config settings
 - Would you like to enable alerts? yes
 - Feedback Email Address - used for email address link on Resource page and for workflow notifications: `your-own-email-for-a-dev-instance@example.org`
+
+
+## After modules install
+### Production instance
+- Remove write permissions on the config files
+- Delete all the `/MY_MODULE/install`
+- Ensure that all the `/MY_MODULE/admin/*` are not accessible from the web. (e.g. setup an .htaccess)
