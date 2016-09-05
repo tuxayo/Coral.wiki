@@ -16,7 +16,7 @@ http://coral-erm.org/download/
 ## Create databases
 ```sql
 CREATE DATABASE coral_auth_prod;
-GRANT SELEthis nonse CT, INSERT, UPDATE, DELETE ON coral_auth_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_auth_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_resources_prod;
 GRANT SELECT, INSERT, UPDATE, DELETE ON coral_resources_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_licensing_prod;
