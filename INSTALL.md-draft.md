@@ -92,7 +92,6 @@ Your Login ID: the same of the admin user that you created in the auth module.
 - Feedback Email Address - used for email address link on Resource page and for workflow notifications: `your-own-email-for-a-dev-instance@example.org`
 
 ### Licensing
-
 Go to http://example.org/coral/licensing/install/
 
 Follow the instructions.
@@ -120,9 +119,21 @@ Update the following options:
 organizationsModule=Y
 organizationsDatabaseName=coral_organizations_prod
 ```
-
+### Organizations
+Go to http://example.org/coral/licensing/install/
 TODO CURRENT
 
+Follow the instructions.
+
+### Usage
+Go to http://example.org/coral/licensing/install/
+
+Follow the instructions.
+
+### Reports
+Go to http://example.org/coral/licensing/install/
+
+Follow the instructions.
 
 ## After modules install
 ### Production instance
