@@ -169,3 +169,7 @@ Follow the instructions.
 - Remove write permissions on the config files
 - Delete all the `/MY_MODULE/install`
 - Ensure that all the `/MY_MODULE/admin/*` are not accessible from the web. (e.g. setup an .htaccess)
+
+# Additional setup before actually using some modules
+## Resource
+Create a resource type (in the admin) before creating a resource
