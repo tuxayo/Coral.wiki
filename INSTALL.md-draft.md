@@ -107,6 +107,20 @@ Follow the instructions.
 - If so, enter resources database schema name: `coral_resources_prod`
 - Are you using the usage module? yes
 
+### Management
+#### Inter-operability and other config settings
+- Are you using the authentication module? yes
+- If so, enter authentication database schema name: `coral_auth_prod`
+
+##### Manually edit `management/admin/configuration.ini`
+So the consortiums are used in the category list, the setup doesn't show this option.
+
+Update the following options:
+```
+organizationsModule=Y
+organizationsDatabaseName=coral_organizations_prod
+```
+
 TODO CURRENT
 
 
