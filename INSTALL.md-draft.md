@@ -20,15 +20,15 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON coral_auth_prod.* TO 'coral'@'localhost'
 CREATE DATABASE coral_resources_prod;
 GRANT SELECT, INSERT, UPDATE, DELETE ON coral_resources_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_licensing_prod;
-GRANT SELECT, INSERT, UPDATE, DELETE ON coral_licensing_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxx';
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_licensing_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_management_prod;
-GRANT SELECT, INSERT, UPDATE, DELETE ON coral_management_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxx';
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_management_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_organizations_prod;
-GRANT SELECT, INSERT, UPDATE, DELETE ON coral_organizations_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_organizations_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_usage_prod;
-GRANT SELECT, INSERT, UPDATE, DELETE ON coral_usage_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_usage_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_reporting_prod;
-GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxxxx';
+GRANT SELECT, INSERT, UPDATE, DELETE ON coral_reporting_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 ```
 
 ## Create config files and set data directories permissions
