@@ -62,5 +62,15 @@ chmod a+rw reports/admin/configuration.ini
 The order is important.
 
 We suppose that the coral base url is http://example.org/coral/
+
+At the end of each module install, you will be told to remove `/MY_MODULE/install`, this step is optional for a dev instance.
+
 ### Auth
 Go to http://example.org/coral/auth/install/
+
+Follow the instructions
+
+### Resources
+Go to http://example.org/coral/resource/install/
+
+Follow the instructions
