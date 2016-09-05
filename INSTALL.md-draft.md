@@ -1,5 +1,8 @@
+Installation can occur in one of two ways – either through the web installation script or manually.  Web 
+installation will provide advantages over manual installation because it will check MySQL privileges and PHP version.
+
 # Requirements/Dependencies
-- A working Apache, MariaDB/MySQL, PHP stack
+- A working Apache, MariaDB/MySQL, PHP stack (see "New to PHP?" section if needed)
   - nginx can replace Apache
   - Reports module not yet compatible with MySQL 5.7 #110
 - PHP >= 5.5 There is no known issue with PHP 7 but it hasn't been field tested enough to be declared officially supported.
@@ -305,6 +308,33 @@ Note that this will send an email to the feedbackEmailAddress also set in `confi
 temporary testing purposes you may wish to change or remove this email address.  The number of days 
 in advance and other email addresses can be modified in the Alert Settings tab of the Admin page. 
 
+
+## Authentication 
+Authentication is required for CORAL since all users are given specific privilege levels (for more on
+privilege levels refer to the user guide). CORAL has two choices for authentication – either to tie in to
+your university/library’s authentication system or to install the CORAL Authentication Module. For more
+information on the CORAL Authentication module, please refer to the [Authentication Documentation](https://github.com/Coral-erm/Coral/wiki/Authentication-Module-Technical-Documentation).
+
+To utilize your library’s existing authentication system, you will need to know the Server Variable name
+to use within PHP. This is a setting within configuration.ini called “remoteAuthVariableName” which will
+be set in the installation process (see Installation, below). The remoteAuthVariableName indicates the
+PHP server variable name that is set in apache upon authentication and so CORAL will recognize the
+user's login. Different server setups may have different variable names. Assuming you're using an
+authentication system already, you can do a phpinfo script to see if this variable is being set and what it is. (just make a .php file and put `<?php phpinfo(); ?>` in it ) Probably the easiest way to find the variable
+name would be to search for your user ID.
+
+If you still have problems using your existing authentication system, we would recommend subscribing
+to the listserv and looking at the archives to see how other institutions have made it work, or searching the forum.
+As a last resort, each module has ‘user.php’ in the root directory which can be modified to retrieve your
+users’ login ID.
+
+Also, the `.htaccess` file should require your authentication system, or you should have another way to
+require authentication. If you have questions about this, contact your system administrator.
+CORAL has limited use directly with LDAP. Within all of the modules (except for Licensing) any user
+allowed by the `.htaccess` may visit the site; if LDAP has been set up in the `configuration.ini` it will display
+their name in the upper right hand corner. This connection is optional.
+
+
 ## Additional CORAL Resources customization options 
 
 ### Payment formatting 
@@ -339,4 +369,40 @@ or
 The templates for the workflow notification and alert emails are located in `/admin/emails/`
 
 You can modify the text in these as needed, leaving the words inside brackets `< >` as is – you can change
-where they appear but leave the format alone. 
+where they appear but leave the format alone.
+
+# Troubleshooting
+## New to PHP?
+If your institution is new to the PHP/MySQL setup, installation may be a bit more tricky. 
+
+First off, make sure that you’re both installing php with the `-with-mysql` option and installing the phpmysql package.  To verify that php and mysql are installed and working correctly, you can make a test 
+php script with only the following: 
+
+`test.php` contents:  
+
+`<?php phpinfo(); ?>`
+
+To debug issues with authentication you can override authentication in the 
+`/coral/modulename/user.php` script. 
+
+You may also wish to change the error reporting level in `php.ini` if you are getting blank pages in the
+install or with the CORAL pages themselves. 
+
+## Possible issues during installation (or - things to verify if CORAL is not working at this point) 
+verify you’re running PHP >= 5.5
+
+verify your database user can connect to the mysql database and that all tables were created properly 
+
+if your login isn’t working, verify that you have required your authentication service in the `.htaccess` file.  
+you should be prompted with your institutions default login screen before getting to the coral screens. 
+
+if you’re not sure what your remoteauthvariablename, you can try the following: 
+create a file called test.php on your web server with the following line:  
+`<?php phpinfo(); ?>`  
+then, bring this up in your web browser.  search for your login id and it should display the server 
+variable in the lefthand column.
+
+if interoperability isn’t working (you’ll know it’s not working when you get red errors), verify that you 
+have the database setting and that your database user can connect to that database.  also, be sure to complete installation of both modules involved.
+
+if your remote user auth variable isn’t working, verify that you have `register_globals = on`
