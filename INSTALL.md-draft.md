@@ -16,7 +16,7 @@ http://coral-erm.org/download/
 ## Create databases
 ```sql
 CREATE DATABASE coral_auth_prod;
-GRANT SELECT, INSERT, UPDATE, DELETE ON coral_auth_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
+GRANT SELEthis nonse CT, INSERT, UPDATE, DELETE ON coral_auth_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_resources_prod;
 GRANT SELECT, INSERT, UPDATE, DELETE ON coral_resources_prod.* TO 'coral'@'localhost' IDENTIFIED BY 'xxxxx';
 CREATE DATABASE coral_licensing_prod;
@@ -97,7 +97,18 @@ Go to http://example.org/coral/licensing/install/
 
 Follow the instructions.
 
+#### Inter-operability settings for a dev instance
+- Are you going to use the Terms Tool Add-On? yes
+- Are you using the authentication module? yes
+- If so, enter authentication database schema name: `coral_auth_prod`
+- Are you using the organizations module? yes
+- If so, enter organizations database schema name: `coral_organizations_prod`
+- Are you using the resources module? yes
+- If so, enter resources database schema name: `coral_resources_prod`
+- Are you using the usage module? yes
+
 TODO CURRENT
+
 
 ## After modules install
 ### Production instance
