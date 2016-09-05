@@ -1,6 +1,3 @@
-This document lists only the requirements and web install without using advanced features like external auth.
-For [manual install](https://github.com/Coral-erm/Coral/wiki/CORAL-Technical-Documentation#manual-installation) and [external auth](https://github.com/Coral-erm/Coral/wiki/CORAL-Technical-Documentation#authentication), see the two previous links.
-
 # Requirements/Dependencies
 - A working Apache, MariaDB/MySQL, PHP stack
   - nginx can replace Apache
@@ -188,3 +185,103 @@ Create a resource type in the admin before creating a resource.
 
 ## Management
 Create a category in the admin before creating a document.
+
+# Manual Installation 
+Install database tables 
+
+1. Create new database schema (recommended name is `coral_modulename_prod`) 
+1. Apply the SQL file to your new database
+1. Manually add an admin user into User table – this is required for the first person to administer 
+users.   
+    1. Open your MySQL client 
+    1. Navigate to your database (`coral_modulename_prod`) and to the User table 
+    1. Insert  your LoginID (your externally authenticated login ID) with a  Privilege ID of 1 
+(equates to admin) and your first and last name, if desired. 
+    1. This is the user who will have access to the Admin page to first administer other users.  
+From the Admin Page, you can designate another user with the admin privilege for that 
+person to also administer users. 
+
+Update `/admin/configuration.ini`
+
+1. Rename `/admin/configuration_sample.ini` to `/admin/configuration.ini`
+1. Under [settings] 
+    1. organizationsModule=, cancellationModule=, licensingModule=, resourcesModule=, 
+usageModule=  
+These switches define whether you have the other CORAL modules installed and would like the interoperability turned on.  The switch will also turn on/off the link to other modules (the Change Module drop down menu in the upper right-hand corner).  Valid values are Y or N.  Interoperability currently 
+occurs between: 
+        1. Resources to Licensing and Organizations 
+        1. Organizations and Licensing (both directions) 
+        1. Usage Statistics to Organizations
+    1. organizationsDatabaseName=, licensingDatabaseName=  
+When you have interoperability turned on between Organizations and Licensing database or Organizations 
+and Usage Statistics you must supply the database name (e.g. `coral_organizations_prod`) for the connection.  Also note that the user you connect with must have select, insert, 
+update and delete privileges to this database.  
+    1. [resources only] defaultCurrency=  
+This will set the currency that is selected by default in the Resource Payment section.  Default currency needs to be a valid Code in the Currency tab on the Admin page.  
+    1. [resources only] enableAlerts=  
+This will turn on the alerting checkbox on the Acquisitions tab on the Resource page for subscription end dates.  The days in advance 
+and email addresses can be set in the Alert Settings on the Admin page.  Also note this 
+requires a scheduled job, see below on Resources Alerts Scheduling. 
+    1. [resources only] catalogURL=  
+If you would like to include a link directly into your catalog 
+from the Resource page you can place your URL with the parameter for the System 
+Number at the very end.  For example, ours is: 
+"http://alephprod.library.nd.edu/F/?func=direct&doc_number=" 
+    1. [resources only] feedbackEmailAddress=  
+This is the global email address for all 
+workflow notifications - starting, queue entries and completion.  Emails for specific 
+steps can be set in the User Group section on Workflow/User Group tab of the Admin 
+page.  The feedback email address also shows on the Resource Right Panel.  It is 
+optional. 
+    1. [licensing only] useSFXTermsToolFunctionality=  
+This will turn on/off the SFX tab and 
+Terms Tool Report in the licensing module.  Valid values are Y/N.  
+    1. [usage only] reportingModule=  
+This will turn on/off the reporting link in the usage 
+statistics module.  Set to Y if you are using the reporting module add-on (this is a 
+separate install).  Valid values are Y/N. 
+    1. [usage only] useOutliers=  
+This will turn on/off the outlier flagging feature.  This feature 
+will calculate abnormal spikes in usage and color code them red, orange or yellow based 
+on the formula defined in the admin tab.  Valid values are Y/N.  
+    1. [usage only] baseURL=  
+This will turn on or off a created link within the module to your 
+open URL. 
+    1. remoteAuthVariableName=  
+This is the server variable used by php to determine the 
+user authorized to log in.  For example, we use `$HTTP_SERVER_VARS['REMOTE_USER']`, 
+`$_SERVER['PHP_AUTH_USER']`, or `$_SERVER['WEBAUTH_USER']` may be other names.  
+    1. [resources only] defaultsort=  
+Changes the default sort order for the resources.  Example: defaultsort=\"TRIM(LEADING 'THE ' FROM UPPER(R.titleText)) asc\"  It is 
+optional.  
+1. Under [database] 
+    1. type=mysql  
+currently only MySQL is supported but other database types could be 
+supported if modifications to the generic database classes are made 
+    1. host=  
+MySQL server - could be localhost as well 
+    1. name=  
+Database name (e.g. coral_resources_prod) 
+    1. username=  
+recommended to have a single user with select, update, insert, delete 
+access to all CORAL modules 
+    1. password=  
+password for above mentioned user 
+1. Under \[ldap] (optional – not for Licensing Module or Usage Statistics Module) 
+    1. Host=  
+server name 
+    1. Search key =  
+filter parameter used in `ldap_search` call – for more info refer to 
+http://php.net/manual/en/function.ldap-search.php 
+    1. Base DN=  
+The Base DN for the directory(`base_dn` parameter used in `ldap_search` call) 
+    1. First Name Field=  
+Name of the field that LDAP uses for first name – for us it’s 
+“givenname” 
+    1. Last Name Field=  
+Name of the field that LDAP uses for last name – for us it’s “sn” 
+1. For security reasons, remove the `/install/` directory once the installation is complete
+1. If you are using an external authentication system, you will need to require it in the `/coral/[module_name]/.htaccess` file
+1. If you are installing more than one module for interoperability you may see errors from either 
+side until both modules are installed.
+1. Join the listserv used for product updates, support, and general discussion by sending an email to listserv@listserv.nd.edu. Leave the subject line blank and include 'SUBSCRIBE CORAL-ERM Your Name' in the body; ex. SUBSCRIBE CORAL-ERM John Smith.
