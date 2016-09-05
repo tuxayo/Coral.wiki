@@ -76,3 +76,12 @@ Go to http://example.org/coral/resources/install/
 Follow the instructions.
 
 Your Login ID: the same of the admin user that you created in the auth module.
+
+#### Inter-operability settings for a dev instance
+- Are you using the authentication module? yes
+- If so, enter authentication database schema name: `coral_auth_prod`
+- Are you using the licensing module? yes
+- If so, enter the licensing database schema name: `coral_licensing_prod`
+- Are you using the organizations module? yes
+- If so, enter the organizations database schema name: `coral_organizations_prod`
+- Are you using the usage module? yes
