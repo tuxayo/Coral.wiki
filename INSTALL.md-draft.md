@@ -118,6 +118,7 @@ Your Login ID: the same of the admin user that you created in the auth module.
 - Are you using the usage module? yes
 
 ### Management
+Go to http://example.org/coral/management/install/
 
 Your Login ID: the same of the admin user that you created in the auth module.
 
