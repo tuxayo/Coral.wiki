@@ -96,6 +96,8 @@ Go to http://example.org/coral/licensing/install/
 
 Follow the instructions.
 
+Your Login ID: the same of the admin user that you created in the auth module.
+
 #### Inter-operability settings for a dev instance
 - Are you going to use the Terms Tool Add-On? yes
 - Are you using the authentication module? yes
@@ -107,6 +109,9 @@ Follow the instructions.
 - Are you using the usage module? yes
 
 ### Management
+
+Your Login ID: the same of the admin user that you created in the auth module.
+
 #### Inter-operability and other config settings
 - Are you using the authentication module? yes
 - If so, enter authentication database schema name: `coral_auth_prod`
@@ -120,20 +125,36 @@ organizationsModule=Y
 organizationsDatabaseName=coral_organizations_prod
 ```
 ### Organizations
-Go to http://example.org/coral/licensing/install/
+Go to http://example.org/coral/organizations/install/
 TODO CURRENT
 
 Follow the instructions.
 
+Your Login ID: the same of the admin user that you created in the auth module.
+
+#### Inter-operability and other config settings
+- Are you using the authentication module? yes
+- If so, enter authentication database schema name: `coral_auth_prod`
+- Are you using the resource module? yes
+- If so, enter the resource database schema name: `coral_resources_prod`
+- Are you using the licensing module? yes
+- If so, enter the licensing database schema name: `coral_licensing_prod`
+- Are you using the usage module? yes
+
+
 ### Usage
-Go to http://example.org/coral/licensing/install/
+Go to http://example.org/coral/usage/install/
 
 Follow the instructions.
+
+Your Login ID: the same of the admin user that you created in the auth module.
 
 ### Reports
-Go to http://example.org/coral/licensing/install/
+Go to http://example.org/coral/reports/install/
 
 Follow the instructions.
+
+Your Login ID: the same of the admin user that you created in the auth module.
 
 ## After modules install
 ### Production instance
