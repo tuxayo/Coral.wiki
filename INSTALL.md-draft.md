@@ -146,7 +146,7 @@ Your Login ID: the same of the admin user that you created in the auth module.
 Go to http://example.org/coral/usage/install/
 
 Follow the instructions.
-TODO CURRENT
+
 Your Login ID: the same of the admin user that you created in the auth module.
 
 #### Inter-operability and other config settings
