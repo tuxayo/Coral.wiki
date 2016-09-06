@@ -132,7 +132,12 @@ e.g. seeing the lists/indexes. Because we have to see the source code or use the
   Thus it may(e.g. happens with tables) will add tags (e.g. tbody) and CSS selectors which work on a real browser might not in the emulator.
 
 
-## PHPUnit + real browser (PhantomJS, headless, no GUI but very accurate page rendering, because it uses webkit)
+## PHPUnit + Mink + real browser (PhantomJS)
+
+PhantomJS: headless browser(no GUI) but very accurate page rendering, because it uses QTWebKit
+
+Mink: Lib to interact with a browser (click, fill form, get content, etc)
+
 [See the code](https://github.com/Coral-erm/Coral/compare/master...tuxayo:experimental-php-unit-real-browser)
 
 `git checkout experimental-php-unit-real-browser`
@@ -164,7 +169,7 @@ That's why it's not directly clickable with Mink (the lib in the PHPUnit + real 
 
 
 ## Codeception + real browser (PhantomJS)
-[See the code with config and documentation](https://github.com/Coral-erm/Coral/commit/8f1fe14567b4aeaa6e2fbda63c48f350d68fd685) or [only the test file](https://github.com/tuxayo/Coral/blob/experimental-codeception/tests/acceptance/ResourcesCept.php)
+[See the code with config and documentation](https://github.com/tuxayo/Coral/commit/experimental-codeception) or [only the test file](https://github.com/tuxayo/Coral/blob/experimental-codeception/tests/acceptance/ResourcesCept.php)
 
 `git checkout experimental-codeception`
 
